@@ -21,22 +21,597 @@ Selengkapnya: ${e.url}
 
 #ChefGenie`:`${n}
 
-${e.url}`}(e,a),T=[...S].length,ie=x.batas&&T>x.batas,ae=JSON.stringify([d,p,l,s,x.format]),oe=_?.kunci===ae,se=_?.format===x.format;C.useEffect(()=>(n.current.showModal(),()=>clearTimeout(i.current)),[]),C.useEffect(()=>()=>{_&&URL.revokeObjectURL(_.url)},[_]),C.useEffect(()=>{let t=++r.current,n=setTimeout(async()=>{try{let n=await ye({judul:d.trim()||e.judul,sub:p&&!e.kutipan?e.ringkas:``,kutipan:!!e.kutipan,sumber:e.judul,label:e.label,nama:e.nama,alamat:e.url.replace(/^https:\/\/|\/$/g,``).replace(/\/artikel\/.*/,``),aksen:e.slug===`chefgenie`?`#DCEACD`:e.d.aksen,foto:be[`../aset/${e.slug===`chefgenie`?`hero`:`kartu-${e.slug}`}.webp`]},re.find(e=>e.id===l),x.format,s);t===r.current&&v({url:URL.createObjectURL(n),blob:n,kunci:ae,format:x.format})}catch{t===r.current&&b(`Gambar belum bisa dibuat di peramban ini. Tautan dan caption tetap bisa dibagikan.`)}},120);return()=>clearTimeout(n)},[ae,e]);let E=e=>{b(e),clearTimeout(i.current),i.current=setTimeout(()=>b(``),6e3)},ce=async(e,t)=>E(await O(e)?t:`Belum bisa menyalin otomatis. Pilih teksnya, lalu salin sendiri.`),le=`${e.nama.toLowerCase()}-${s}-${x.format}.png`,ue=()=>{Object.assign(document.createElement(`a`),{href:_.url,download:le}).click()},de={target:`_blank`,rel:`noopener noreferrer`},fe=e=>`tombol ${e?`utama`:`kedua`}`;return w.jsx(`dialog`,{ref:n,className:`studio`,"aria-labelledby":`j-studio`,onClose:t,onClick:e=>e.target===n.current&&n.current.close(),children:w.jsxs(`div`,{className:`studio-isi`,children:[w.jsxs(`div`,{className:`studio-kepala`,children:[w.jsx(`h2`,{id:`j-studio`,children:e.kutipan?`Bagikan kutipan`:`Bagikan ${e.artikel?`artikel`:e.nama}`}),w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:()=>n.current.close(),children:`Tutup`})]}),w.jsx(Ce,{nama:`Platform`,daftar:Se.map(e=>[e.id,e.nama]),nilai:a,ubah:o}),w.jsxs(`div`,{className:`studio-badan`,children:[w.jsxs(`div`,{className:`pratinjau`,"data-format":x.format,"aria-busy":!oe,children:[a!==`cerita`&&w.jsxs(`p`,{className:`pratinjau-akun`,children:[w.jsx(ee,{}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:e.nama}),x.nama]})]}),w.jsxs(`div`,{className:`pratinjau-gambar`,style:{aspectRatio:te[x.format].join(`/`)},children:[se&&w.jsx(`img`,{src:_.url,alt:`Pratinjau gambar: ${d}`}),a===`cerita`&&w.jsx(`span`,{className:`stiker`,children:`Stiker tautan di sini`})]}),a!==`cerita`&&w.jsx(`p`,{className:`pratinjau-teks`,children:S})]}),w.jsxs(`div`,{className:`studio-atur`,children:[w.jsx(Ce,{nama:`Tata letak`,daftar:ne,nilai:s,ubah:c}),w.jsx(Ce,{nama:`Warna`,daftar:re.map(t=>[t.id,t.nama,t.bg||(e.slug===`chefgenie`?`#DCEACD`:e.d.aksen)]),nilai:l,ubah:u}),w.jsxs(`label`,{className:`isian`,children:[`Tulisan di gambar`,w.jsx(`textarea`,{rows:`3`,maxLength:`280`,value:d,onChange:e=>f(e.target.value)})]}),!e.kutipan&&w.jsxs(`label`,{className:`centang`,children:[w.jsx(`input`,{type:`checkbox`,checked:p,onChange:e=>m(e.target.checked)}),`Tampilkan ringkasan di gambar`]}),a===`cerita`?w.jsx(`p`,{className:`petunjuk`,children:`Setelah gambar masuk ke Story, tambahkan stiker Tautan dan tempel alamatnya.`}):w.jsxs(`label`,{className:`isian`,children:[`Caption`,w.jsx(`textarea`,{rows:`6`,value:S,onChange:e=>g({...h,[a]:e.target.value})}),x.batas&&w.jsxs(`small`,{className:ie?`lewat`:``,children:[T,` dari `,x.batas,` karakter`]})]}),w.jsxs(`div`,{className:`studio-aksi`,children:[x.teks&&w.jsxs(`a`,{className:fe(!0),href:ie?void 0:x.teks(S),"aria-disabled":ie||void 0,...de,children:[`Kirim ke `,x.nama]}),x.tempel&&w.jsxs(`a`,{className:fe(!0),href:x.tempel(e.url),onClick:()=>ce(S,`Caption disalin. Tempel di kotak kiriman ${x.nama}.`),...de,children:[`Buka `,x.nama]}),w.jsx(`button`,{type:`button`,className:fe(!x.teks&&!x.tempel),disabled:!oe,onClick:async function(){let t=O(a===`cerita`?e.url:S),n=a===`cerita`?`Tautan`:`Caption`;if(D){try{await navigator.share({files:[new File([_.blob],le,{type:`image/png`})]})}catch(e){e.name!==`AbortError`&&E(`Menu berbagi tidak terbuka. Coba unduh gambarnya.`);return}await t&&E(`${n} sudah disalin, tinggal ditempel.`)}else ue(),E(await t?`Gambar diunduh dan ${n.toLowerCase()} disalin.`:`Gambar diunduh.`)},children:D?`Bagikan gambar`:`Unduh gambar`}),w.jsx(`button`,{type:`button`,className:fe(),onClick:()=>a===`cerita`?ce(e.url,`Tautan disalin.`):ce(S,`Caption disalin.`),children:a===`cerita`?`Salin tautan`:`Salin caption`})]}),(x.teks||x.tempel)&&w.jsxs(`p`,{className:`petunjuk`,children:[`Tautan saja menampilkan gambar bawaan halaman. Agar gambar ini yang tampil, `,D?`pilih Bagikan gambar`:`unduh lalu lampirkan`,`.`]}),w.jsx(`p`,{className:`kabar`,role:`status`,children:y})]})]})]})})}var Te=e=>Object.keys(h).find(t=>h[t]===e)??`chefgenie`,Ee=(e,t,n)=>t?{d:e,slug:Te(e),nama:e.nama,judul:t.judul,ringkas:t.ringkas,label:t.kategori,url:`${g(e)}artikel/${t.id}/`,artikel:!0,kutipan:n}:{d:e,slug:Te(e),nama:e.nama,judul:e.judul,ringkas:e.ringkas,label:e.kategori,url:g(e)};function k({d:e,artikel:t,kelas:n=`buka-bagikan`,children:r=`Bagikan`}){let[i,a]=C.useState(null);return w.jsxs(w.Fragment,{children:[w.jsxs(`button`,{className:n,type:`button`,onClick:()=>a(Ee(e,t)),children:[w.jsxs(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:[w.jsx(`circle`,{cx:`18`,cy:`5`,r:`2.6`}),w.jsx(`circle`,{cx:`6`,cy:`12`,r:`2.6`}),w.jsx(`circle`,{cx:`18`,cy:`19`,r:`2.6`}),w.jsx(`path`,{d:`M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4`})]}),w.jsx(`span`,{children:r})]}),i&&w.jsx(we,{it:i,tutup:()=>a(null)})]})}var A=new URL(`bakul-DlBhn8rw.webp`,import.meta.url).href,et=()=>w.jsx(`svg`,{className:`panah`,viewBox:`0 0 20 12`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:w.jsx(`path`,{d:`M1 6h17M13 1l5 5-5 5`})}),tt=({jenis:e=`utama`,panah:t=!0,children:n,...r})=>w.jsxs(`a`,{className:`tombol ${e}`,...r,children:[n,t&&w.jsx(et,{})]}),nt=({children:e,...t})=>w.jsxs(`a`,{className:`tautan`,...t,children:[e,w.jsx(et,{})]}),rt=({children:e,ikon:t=`hemat`})=>w.jsxs(`p`,{className:`lencana`,children:[w.jsx(lt,{n:t}),e]}),it=({judul:e,label:t,children:n,id:r})=>w.jsxs(`div`,{className:`kepala-bagian`,children:[t&&w.jsx(`p`,{className:`label`,children:t}),w.jsx(`h2`,{id:r,children:e}),n&&w.jsx(`p`,{className:`pembuka-teks`,children:n})]});function at({d:e,menu:t,ajakan:n,artikel:r}){let{nama:i}=e,a=C.useRef(null),o=C.useRef(null),[s,c]=C.useState(!1);C.useEffect(()=>{let e=matchMedia(`(min-width: 941px)`),t=()=>e.matches&&a.current?.close(),n=()=>c(scrollY>12),r=e=>{(e.key===`Escape`||e.type===`click`&&!o.current?.contains(e.target))&&o.current?.removeAttribute(`open`)};return n(),e.addEventListener(`change`,t),addEventListener(`scroll`,n,{passive:!0}),addEventListener(`click`,r),addEventListener(`keydown`,r),()=>{e.removeEventListener(`change`,t),removeEventListener(`scroll`,n),removeEventListener(`click`,r),removeEventListener(`keydown`,r)}},[]);let l=()=>a.current.close(),u=Object.entries(h).map(([e,t])=>w.jsxs(`a`,{href:g(t),"aria-current":t.nama===i?`page`:void 0,children:[w.jsx(lt,{n:e}),t.nama]},e));return w.jsxs(`header`,{className:`navbar${s?` turun`:``}${i===`ChefGenie`?``:` padat`}`,children:[w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`a`,{className:`merek`,href:`#awal`,children:[w.jsx(ee,{}),i===`ChefGenie`?i:w.jsxs(`span`,{children:[i,w.jsx(`small`,{children:`oleh ChefGenie`})]})]}),w.jsxs(`nav`,{"aria-label":`Navigasi utama`,children:[w.jsx(`a`,{href:`#awal`,className:r?void 0:`kini`,children:`Beranda`}),w.jsxs(`details`,{ref:o,children:[w.jsx(`summary`,{children:`Layanan`}),w.jsx(`div`,{className:`menu-layanan`,children:u})]}),t.map(([e,t])=>w.jsx(`a`,{href:e,children:t},e))]}),w.jsx(k,{d:e,artikel:r}),w.jsx(tt,{href:n[0],children:n[1]}),w.jsx(`button`,{className:`buka-laci`,type:`button`,onClick:()=>a.current.showModal(),children:`Menu`})]}),w.jsx(`dialog`,{ref:a,className:`laci`,"aria-label":`Menu`,onClick:e=>e.target===a.current&&l(),children:w.jsxs(`div`,{children:[w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:l,children:`Tutup`}),w.jsxs(`nav`,{"aria-label":`Navigasi seluler`,children:[t.map(([e,t])=>w.jsx(`a`,{href:e,onClick:l,children:t},e)),w.jsx(`div`,{className:`laci-layanan`,children:u})]}),w.jsx(tt,{href:n[0],onClick:l,children:n[1]})]})})]})}var ot=({judul:e,teks:t,d:n})=>w.jsx(`section`,{className:`ajakan`,id:`ajakan`,"aria-labelledby":`j-ajakan`,children:w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`spanduk`,children:[w.jsx(`img`,{src:A,alt:``,width:`786`,height:`468`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-ajakan`,children:e}),w.jsx(`p`,{children:t}),w.jsx(`p`,{className:`kecil`,children:`Kiriman lewat GitHub bersifat publik dan memerlukan akun.`})]}),w.jsx(tt,{jenis:`emas`,href:v(n),children:`Ikut Membangun`})]})})}),st=({d:e})=>w.jsxs(`footer`,{children:[w.jsxs(`div`,{className:`wadah footer-isi`,children:[w.jsxs(`a`,{className:`merek`,href:e===b?`#awal`:g(b),children:[w.jsx(ee,{}),`ChefGenie`]}),w.jsxs(`nav`,{"aria-label":`Tautan bawah`,children:[e!==b&&w.jsx(`a`,{href:g(b),children:`Beranda ChefGenie`}),w.jsxs(`a`,{href:_(e),children:[`Dokumen `,e.nama]}),w.jsx(`a`,{href:`https://github.com/Coding-Skuy`,children:`Coding Skuy di GitHub`})]})]}),w.jsx(`div`,{className:`wadah`,children:w.jsx(`p`,{className:`kaki`,children:`© 2026 ChefGenie. Semua layanan masih dalam tahap persiapan.`})})]}),ct={hemat:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 21C5 17 5 9 12 3c7 6 7 14 0 18Z`}),w.jsx(`path`,{d:`M12 21V10M12 15l3-3`})]}),jabat:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M2 7l4-2 5 2 3-1.5 4 1L22 6M2 15l3 1 4 4c1 1 2.5 0 2.5-1 1 1 2.7.5 2.7-1 1.5.6 2.6-.4 2.4-1.7 1.4.2 2.200-1.3 1.4-2.3L13 9.5l-3 2.3c-1.4 1-3-.6-2-2L11 7M22 15l-3.5 1`})}),daur:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M8 7l3-4.5h2L16 7M14 7.5l2.5-.2L17 5M18.5 10.5l3 5-1 2.5h-6M16.5 16l-2 2 2 2M10 18H3.5l-1-2.5 3-5M3.3 11.5l2.4-1 1 2.5`})}),perisai:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 2.5l8 3v6c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10v-6z`}),w.jsx(`path`,{d:`M8.5 12l2.5 2.5 4.5-5`})]}),harga:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 12V4h8l10 10-8 8z`}),w.jsx(`circle`,{cx:`7.5`,cy:`8.5`,r:`1.5`}),w.jsx(`path`,{d:`M11 14l3-3`})]}),lumbung:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 10h18l-2 10H5z`}),w.jsx(`path`,{d:`M8 10C6 5 9 3 12 3c0 4 0 5-1 7M13 10c0-4 2-6 6-5 0 3-2 5-4 5M4 15h16`})]}),pasaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M4 11v9h16v-9`}),w.jsx(`path`,{d:`M4 4h16l2 5a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9z`})]}),titipo:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 5h3l2 10h12l2-7H6`}),w.jsx(`circle`,{cx:`9`,cy:`19`,r:`1.8`}),w.jsx(`circle`,{cx:`17`,cy:`19`,r:`1.8`})]}),pedaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M7 3h10v3H7zM6 9c0-2 1-3 2-3h8c1 0 2 1 2 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z`}),w.jsx(`path`,{d:`M6 13h12`})]}),pawonee:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 11h16c0 6-3 9-8 9s-8-3-8-9zM18 12l4-3`}),w.jsx(`path`,{d:`M7 7c-1-2 1-2 0-4M12 7c-1-2 1-2 0-4`})]}),titeny:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 3v18h18`}),w.jsx(`path`,{d:`M7 15l4-5 4 3 5-7`})]})},lt=({n:e})=>w.jsx(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:ct[e]}),ut=[{judul:`Bingung masak apa? Mulai dari yang paling cepat layu`,ringkas:`Cara sederhana memilih menu harian dari bahan yang sudah ada di dapur, sebelum belanja lagi.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`1`,draf:!1,id:`memilih-menu-dari-bahan-yang-ada`,situs:`pawonee`,menit:1,html:`<p>&quot;Masak apa hari ini?&quot; terdengar seperti pertanyaan kecil. Namun, pertanyaan ini datang setiap hari, dan jawabannya harus cocok dengan bahan, waktu, uang, dan selera orang serumah.</p>
-<p>Biasanya kita mulai dari menu, lalu membeli bahannya. Coba dibalik: mulai dari bahan, lalu cari menunya.</p>
+${e.url}`}(e,a),T=[...S].length,ie=x.batas&&T>x.batas,ae=JSON.stringify([d,p,l,s,x.format]),oe=_?.kunci===ae,se=_?.format===x.format;C.useEffect(()=>(n.current.showModal(),()=>clearTimeout(i.current)),[]),C.useEffect(()=>()=>{_&&URL.revokeObjectURL(_.url)},[_]),C.useEffect(()=>{let t=++r.current,n=setTimeout(async()=>{try{let n=await ye({judul:d.trim()||e.judul,sub:p&&!e.kutipan?e.ringkas:``,kutipan:!!e.kutipan,sumber:e.judul,label:e.label,nama:e.nama,alamat:e.url.replace(/^https:\/\/|\/$/g,``).replace(/\/artikel\/.*/,``),aksen:e.slug===`chefgenie`?`#DCEACD`:e.d.aksen,foto:be[`../aset/${e.slug===`chefgenie`?`hero`:`kartu-${e.slug}`}.webp`]},re.find(e=>e.id===l),x.format,s);t===r.current&&v({url:URL.createObjectURL(n),blob:n,kunci:ae,format:x.format})}catch{t===r.current&&b(`Gambar belum bisa dibuat di peramban ini. Tautan dan caption tetap bisa dibagikan.`)}},120);return()=>clearTimeout(n)},[ae,e]);let E=e=>{b(e),clearTimeout(i.current),i.current=setTimeout(()=>b(``),6e3)},ce=async(e,t)=>E(await O(e)?t:`Belum bisa menyalin otomatis. Pilih teksnya, lalu salin sendiri.`),le=`${e.nama.toLowerCase()}-${s}-${x.format}.png`,ue=()=>{Object.assign(document.createElement(`a`),{href:_.url,download:le}).click()},de={target:`_blank`,rel:`noopener noreferrer`},fe=e=>`tombol ${e?`utama`:`kedua`}`;return w.jsx(`dialog`,{ref:n,className:`studio`,"aria-labelledby":`j-studio`,onClose:t,onClick:e=>e.target===n.current&&n.current.close(),children:w.jsxs(`div`,{className:`studio-isi`,children:[w.jsxs(`div`,{className:`studio-kepala`,children:[w.jsx(`h2`,{id:`j-studio`,children:e.kutipan?`Bagikan kutipan`:`Bagikan ${e.artikel?`artikel`:e.nama}`}),w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:()=>n.current.close(),children:`Tutup`})]}),w.jsx(Ce,{nama:`Platform`,daftar:Se.map(e=>[e.id,e.nama]),nilai:a,ubah:o}),w.jsxs(`div`,{className:`studio-badan`,children:[w.jsxs(`div`,{className:`pratinjau`,"data-format":x.format,"aria-busy":!oe,children:[a!==`cerita`&&w.jsxs(`p`,{className:`pratinjau-akun`,children:[w.jsx(ee,{}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:e.nama}),x.nama]})]}),w.jsxs(`div`,{className:`pratinjau-gambar`,style:{aspectRatio:te[x.format].join(`/`)},children:[se&&w.jsx(`img`,{src:_.url,alt:`Pratinjau gambar: ${d}`}),a===`cerita`&&w.jsx(`span`,{className:`stiker`,children:`Stiker tautan di sini`})]}),a!==`cerita`&&w.jsx(`p`,{className:`pratinjau-teks`,children:S})]}),w.jsxs(`div`,{className:`studio-atur`,children:[w.jsx(Ce,{nama:`Tata letak`,daftar:ne,nilai:s,ubah:c}),w.jsx(Ce,{nama:`Warna`,daftar:re.map(t=>[t.id,t.nama,t.bg||(e.slug===`chefgenie`?`#DCEACD`:e.d.aksen)]),nilai:l,ubah:u}),w.jsxs(`label`,{className:`isian`,children:[`Tulisan di gambar`,w.jsx(`textarea`,{rows:`3`,maxLength:`280`,value:d,onChange:e=>f(e.target.value)})]}),!e.kutipan&&w.jsxs(`label`,{className:`centang`,children:[w.jsx(`input`,{type:`checkbox`,checked:p,onChange:e=>m(e.target.checked)}),`Tampilkan ringkasan di gambar`]}),a===`cerita`?w.jsx(`p`,{className:`petunjuk`,children:`Setelah gambar masuk ke Story, tambahkan stiker Tautan dan tempel alamatnya.`}):w.jsxs(`label`,{className:`isian`,children:[`Caption`,w.jsx(`textarea`,{rows:`6`,value:S,onChange:e=>g({...h,[a]:e.target.value})}),x.batas&&w.jsxs(`small`,{className:ie?`lewat`:``,children:[T,` dari `,x.batas,` karakter`]})]}),w.jsxs(`div`,{className:`studio-aksi`,children:[x.teks&&w.jsxs(`a`,{className:fe(!0),href:ie?void 0:x.teks(S),"aria-disabled":ie||void 0,...de,children:[`Kirim ke `,x.nama]}),x.tempel&&w.jsxs(`a`,{className:fe(!0),href:x.tempel(e.url),onClick:()=>ce(S,`Caption disalin. Tempel di kotak kiriman ${x.nama}.`),...de,children:[`Buka `,x.nama]}),w.jsx(`button`,{type:`button`,className:fe(!x.teks&&!x.tempel),disabled:!oe,onClick:async function(){let t=O(a===`cerita`?e.url:S),n=a===`cerita`?`Tautan`:`Caption`;if(D){try{await navigator.share({files:[new File([_.blob],le,{type:`image/png`})]})}catch(e){e.name!==`AbortError`&&E(`Menu berbagi tidak terbuka. Coba unduh gambarnya.`);return}await t&&E(`${n} sudah disalin, tinggal ditempel.`)}else ue(),E(await t?`Gambar diunduh dan ${n.toLowerCase()} disalin.`:`Gambar diunduh.`)},children:D?`Bagikan gambar`:`Unduh gambar`}),w.jsx(`button`,{type:`button`,className:fe(),onClick:()=>a===`cerita`?ce(e.url,`Tautan disalin.`):ce(S,`Caption disalin.`),children:a===`cerita`?`Salin tautan`:`Salin caption`})]}),(x.teks||x.tempel)&&w.jsxs(`p`,{className:`petunjuk`,children:[`Tautan saja menampilkan gambar bawaan halaman. Agar gambar ini yang tampil, `,D?`pilih Bagikan gambar`:`unduh lalu lampirkan`,`.`]}),w.jsx(`p`,{className:`kabar`,role:`status`,children:y})]})]})]})})}var Te=e=>Object.keys(h).find(t=>h[t]===e)??`chefgenie`,Ee=(e,t,n)=>t?{d:e,slug:Te(e),nama:e.nama,judul:t.judul,ringkas:t.ringkas,label:t.kategori,url:`${g(e)}artikel/${t.id}/`,artikel:!0,kutipan:n}:{d:e,slug:Te(e),nama:e.nama,judul:e.judul,ringkas:e.ringkas,label:e.kategori,url:g(e)};function k({d:e,artikel:t,kelas:n=`buka-bagikan`,children:r=`Bagikan`}){let[i,a]=C.useState(null);return w.jsxs(w.Fragment,{children:[w.jsxs(`button`,{className:n,type:`button`,onClick:()=>a(Ee(e,t)),children:[w.jsxs(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:[w.jsx(`circle`,{cx:`18`,cy:`5`,r:`2.6`}),w.jsx(`circle`,{cx:`6`,cy:`12`,r:`2.6`}),w.jsx(`circle`,{cx:`18`,cy:`19`,r:`2.6`}),w.jsx(`path`,{d:`M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4`})]}),w.jsx(`span`,{children:r})]}),i&&w.jsx(we,{it:i,tutup:()=>a(null)})]})}var A=new URL(`bakul-DlBhn8rw.webp`,import.meta.url).href,et=()=>w.jsx(`svg`,{className:`panah`,viewBox:`0 0 20 12`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:w.jsx(`path`,{d:`M1 6h17M13 1l5 5-5 5`})}),tt=({jenis:e=`utama`,panah:t=!0,children:n,...r})=>w.jsxs(`a`,{className:`tombol ${e}`,...r,children:[n,t&&w.jsx(et,{})]}),nt=({children:e,...t})=>w.jsxs(`a`,{className:`tautan`,...t,children:[e,w.jsx(et,{})]}),rt=({children:e,ikon:t=`hemat`})=>w.jsxs(`p`,{className:`lencana`,children:[w.jsx(lt,{n:t}),e]}),it=({judul:e,label:t,children:n,id:r})=>w.jsxs(`div`,{className:`kepala-bagian`,children:[t&&w.jsx(`p`,{className:`label`,children:t}),w.jsx(`h2`,{id:r,children:e}),n&&w.jsx(`p`,{className:`pembuka-teks`,children:n})]});function at({d:e,menu:t,ajakan:n,artikel:r}){let{nama:i}=e,a=C.useRef(null),o=C.useRef(null),[s,c]=C.useState(!1);C.useEffect(()=>{let e=matchMedia(`(min-width: 941px)`),t=()=>e.matches&&a.current?.close(),n=()=>c(scrollY>12),r=e=>{(e.key===`Escape`||e.type===`click`&&!o.current?.contains(e.target))&&o.current?.removeAttribute(`open`)};return n(),e.addEventListener(`change`,t),addEventListener(`scroll`,n,{passive:!0}),addEventListener(`click`,r),addEventListener(`keydown`,r),()=>{e.removeEventListener(`change`,t),removeEventListener(`scroll`,n),removeEventListener(`click`,r),removeEventListener(`keydown`,r)}},[]);let l=()=>a.current.close(),u=Object.entries(h).map(([e,t])=>w.jsxs(`a`,{href:g(t),"aria-current":t.nama===i?`page`:void 0,children:[w.jsx(lt,{n:e}),t.nama]},e));return w.jsxs(`header`,{className:`navbar${s?` turun`:``}${i===`ChefGenie`?``:` padat`}`,children:[w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`a`,{className:`merek`,href:`#awal`,children:[w.jsx(ee,{}),i===`ChefGenie`?i:w.jsxs(`span`,{children:[i,w.jsx(`small`,{children:`oleh ChefGenie`})]})]}),w.jsxs(`nav`,{"aria-label":`Navigasi utama`,children:[w.jsx(`a`,{href:`#awal`,className:r?void 0:`kini`,children:`Beranda`}),w.jsxs(`details`,{ref:o,children:[w.jsx(`summary`,{children:`Layanan`}),w.jsx(`div`,{className:`menu-layanan`,children:u})]}),t.map(([e,t])=>w.jsx(`a`,{href:e,children:t},e))]}),w.jsx(k,{d:e,artikel:r}),w.jsx(tt,{href:n[0],children:n[1]}),w.jsx(`button`,{className:`buka-laci`,type:`button`,onClick:()=>a.current.showModal(),children:`Menu`})]}),w.jsx(`dialog`,{ref:a,className:`laci`,"aria-label":`Menu`,onClick:e=>e.target===a.current&&l(),children:w.jsxs(`div`,{children:[w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:l,children:`Tutup`}),w.jsxs(`nav`,{"aria-label":`Navigasi seluler`,children:[t.map(([e,t])=>w.jsx(`a`,{href:e,onClick:l,children:t},e)),w.jsx(`div`,{className:`laci-layanan`,children:u})]}),w.jsx(tt,{href:n[0],onClick:l,children:n[1]})]})})]})}var ot=({judul:e,teks:t,d:n})=>w.jsx(`section`,{className:`ajakan`,id:`ajakan`,"aria-labelledby":`j-ajakan`,children:w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`spanduk`,children:[w.jsx(`img`,{src:A,alt:``,width:`786`,height:`468`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-ajakan`,children:e}),w.jsx(`p`,{children:t}),w.jsx(`p`,{className:`kecil`,children:`Kiriman lewat GitHub bersifat publik dan memerlukan akun.`})]}),w.jsx(tt,{jenis:`emas`,href:v(n),children:`Ikut Membangun`})]})})}),st=({d:e})=>w.jsxs(`footer`,{children:[w.jsxs(`div`,{className:`wadah footer-isi`,children:[w.jsxs(`a`,{className:`merek`,href:e===b?`#awal`:g(b),children:[w.jsx(ee,{}),`ChefGenie`]}),w.jsxs(`nav`,{"aria-label":`Tautan bawah`,children:[e!==b&&w.jsx(`a`,{href:g(b),children:`Beranda ChefGenie`}),w.jsxs(`a`,{href:_(e),children:[`Dokumen `,e.nama]}),w.jsx(`a`,{href:`https://github.com/Coding-Skuy`,children:`Coding Skuy di GitHub`})]})]}),w.jsx(`div`,{className:`wadah`,children:w.jsx(`p`,{className:`kaki`,children:`© 2026 ChefGenie. Semua layanan masih dalam tahap persiapan.`})})]}),ct={hemat:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 21C5 17 5 9 12 3c7 6 7 14 0 18Z`}),w.jsx(`path`,{d:`M12 21V10M12 15l3-3`})]}),jabat:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M2 7l4-2 5 2 3-1.5 4 1L22 6M2 15l3 1 4 4c1 1 2.5 0 2.5-1 1 1 2.7.5 2.7-1 1.5.6 2.6-.4 2.4-1.7 1.4.2 2.200-1.3 1.4-2.3L13 9.5l-3 2.3c-1.4 1-3-.6-2-2L11 7M22 15l-3.5 1`})}),daur:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M8 7l3-4.5h2L16 7M14 7.5l2.5-.2L17 5M18.5 10.5l3 5-1 2.5h-6M16.5 16l-2 2 2 2M10 18H3.5l-1-2.5 3-5M3.3 11.5l2.4-1 1 2.5`})}),perisai:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 2.5l8 3v6c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10v-6z`}),w.jsx(`path`,{d:`M8.5 12l2.5 2.5 4.5-5`})]}),harga:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 12V4h8l10 10-8 8z`}),w.jsx(`circle`,{cx:`7.5`,cy:`8.5`,r:`1.5`}),w.jsx(`path`,{d:`M11 14l3-3`})]}),lumbung:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 10h18l-2 10H5z`}),w.jsx(`path`,{d:`M8 10C6 5 9 3 12 3c0 4 0 5-1 7M13 10c0-4 2-6 6-5 0 3-2 5-4 5M4 15h16`})]}),pasaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M4 11v9h16v-9`}),w.jsx(`path`,{d:`M4 4h16l2 5a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9z`})]}),titipo:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 5h3l2 10h12l2-7H6`}),w.jsx(`circle`,{cx:`9`,cy:`19`,r:`1.8`}),w.jsx(`circle`,{cx:`17`,cy:`19`,r:`1.8`})]}),pedaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M7 3h10v3H7zM6 9c0-2 1-3 2-3h8c1 0 2 1 2 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z`}),w.jsx(`path`,{d:`M6 13h12`})]}),pawonee:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 11h16c0 6-3 9-8 9s-8-3-8-9zM18 12l4-3`}),w.jsx(`path`,{d:`M7 7c-1-2 1-2 0-4M12 7c-1-2 1-2 0-4`})]}),titeny:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 3v18h18`}),w.jsx(`path`,{d:`M7 15l4-5 4 3 5-7`})]})},lt=({n:e})=>w.jsx(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:ct[e]}),ut=[{judul:`Bingung masak apa? Mulai dari yang paling cepat layu`,ringkas:`Cara sederhana memilih menu harian dari bahan yang sudah ada di dapur, sebelum belanja lagi.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`1`,draf:!1,id:`memilih-menu-dari-bahan-yang-ada`,situs:`pawonee`,menit:5,html:`<p>&quot;Masak apa hari ini?&quot; terdengar seperti pertanyaan kecil. Namun, pertanyaan ini datang setiap hari, dan jawabannya harus cocok dengan bahan, waktu, uang, dan selera orang serumah.</p>
+<p>Biasanya kita mulai dari menu, lalu membeli bahannya. Hari ini ingin sayur asem, jadi beli labu siam, jagung, dan melinjo. Besok ingin capcai, jadi beli lagi. Sementara itu, setengah kol dari minggu lalu masih menunggu di belakang kulkas.</p>
+<p>Coba dibalik: mulai dari bahan, lalu cari menunya.</p>
 <h2>Empat langkah sebelum memasak</h2>
-<ol>
-<li><strong>Lihat sayuran daun dulu.</strong> Kangkung dan bayam lebih cepat layu daripada wortel atau kentang.</li>
-<li><strong>Pilih satu bahan utama.</strong> Cukup satu yang harus dipakai hari ini.</li>
-<li><strong>Tambahkan yang tahan lama.</strong> Telur, tempe, atau bumbu dasar bisa melengkapinya.</li>
-<li><strong>Baru tentukan cara masaknya.</strong> Tumis, sayur bening, atau sup, sesuai waktu yang ada.</li>
-</ol>
-<p>Misalnya, ada setengah ikat kangkung, dua butir telur, dan sisa cabai. Tumis kangkung dengan telur dadar sudah cukup untuk makan siang, tanpa belanja lagi.</p>
+<h3>1. Lihat yang paling cepat layu</h3>
+<p>Buka kulkas dan keranjang sayur sebelum membuka buku resep. Cari sayuran daun lebih dulu. Kangkung dan bayam lebih cepat layu daripada wortel atau kentang. Tahu dan ikan segar juga tidak bisa menunggu lama.</p>
+<p>Tidak perlu memeriksa seluruh dapur. Cukup jawab satu pertanyaan: kalau hari ini tidak dimasak, bahan mana yang besok sudah tidak enak?</p>
+<h3>2. Pilih satu bahan utama</h3>
+<p>Cukup satu yang harus dipakai hari ini. Kalau ada tiga bahan yang sama-sama mendesak, pilih yang kondisinya paling mengkhawatirkan, lalu lihat apakah dua lainnya bisa ikut masuk ke panci yang sama. Sup, tumis campur, dan bakwan biasanya paling mudah menampung beberapa sayuran sekaligus.</p>
+<h3>3. Tambahkan yang tahan lama</h3>
+<p>Telur, ikan asin, mi kering, atau bumbu dasar beku bisa melengkapi bahan utama tadi. Bahan seperti ini berguna sebagai teman, jadi tidak perlu dihabiskan lebih dulu.</p>
+<h3>4. Baru tentukan cara masaknya</h3>
+<p>Waktu yang menentukan. Punya sepuluh menit, tumis. Ada setengah jam dan ingin kuah, buat sayur bening atau sup. Sedang menyalakan minyak untuk menggoreng lauk, sekalian buat bakwan.</p>
 <blockquote>
 <p>Menu yang baik tidak selalu dimulai dari resep. Kadang dimulai dari bahan yang hampir terlupa.</p>
 </blockquote>
-<h2>Bentuk kurang cantik, tetap bisa dimasak</h2>
-<p>Tomat yang bentuknya tidak rata tetap bisa menjadi sambal atau saus. Yang perlu dibedakan adalah kurang cantik dan sudah rusak. Bahan yang berjamur, berlendir, atau berbau tidak biasa sebaiknya tidak dimasak.</p>
+<h2>Urutan pakai yang mudah diingat</h2>
+<p>Tabel ini perkiraan umum. Kondisi bahan saat dibeli dan cara menyimpannya sangat berpengaruh, jadi tetap percayai apa yang Anda lihat.</p>
+<table>
+<thead>
+<tr>
+<th>Dahulukan</th>
+<th>Contoh bahan</th>
+<th>Masakan yang cocok</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hari ini atau besok</td>
+<td>Bayam, kangkung, tauge, tahu, ikan segar</td>
+<td>Bening, tumis, pepes</td>
+</tr>
+<tr>
+<td>Beberapa hari ini</td>
+<td>Buncis, terong, sawi, tomat matang, tempe</td>
+<td>Oseng, balado, sup</td>
+</tr>
+<tr>
+<td>Masih bisa menunggu</td>
+<td>Wortel, kol utuh, kentang, labu, bawang</td>
+<td>Sup, perkedel, lodeh</td>
+</tr>
+</tbody></table>
+<p>Ada pengecualian. Kol yang sudah dibelah tidak setahan kol utuh. Wortel yang sudah dikupas dan dipotong juga naik ke urutan pertama. Jadi, setiap kali Anda menyisakan bahan yang sudah dipotong, anggap bahan itu sebagai bahan yang mendesak.</p>
+<h2>Tiga contoh isi dapur</h2>
+<p><strong>Dapur pertama: setengah ikat kangkung, dua butir telur, sisa cabai.</strong> Kangkung didahulukan. Tumis dengan bawang dan cabai, lalu dadar telurnya. Itu sudah cukup untuk makan siang berdua, tanpa belanja lagi.</p>
+<p><strong>Dapur kedua: tiga tomat lembek, satu terong, sepotong tempe.</strong> Tomat paling mendesak. Selama tidak berjamur, tidak bocor, dan baunya masih wajar, tomat bisa ditumis menjadi bumbu balado. Terong dan tempe digoreng atau dipanggang sebentar, lalu diaduk bersama bumbunya. Satu wajan, dua bahan tertolong.</p>
+<p><strong>Dapur ketiga: seperempat kol, satu wortel, segenggam tauge, dan ayam beku.</strong> Tauge harus masuk hari ini. Buat sup dengan kol dan wortel, lalu masukkan tauge paling akhir dan masak sampai matang. Ayam boleh ikut kalau sudah sempat dicairkan di kulkas. Kalau belum, pakai telur dan biarkan ayam tetap beku.</p>
+<p>Perhatikan bahwa ketiganya tidak dimulai dengan nama masakan. Nama masakannya muncul belakangan.</p>
+<h2>Kalau bahannya terasa tidak nyambung</h2>
+<p>Kadang yang tersisa adalah kombinasi aneh: satu jagung, dua buncis, dan selembar kulit lumpia. Ada tiga jalan keluar.</p>
+<ul>
+<li><strong>Cincang dan satukan.</strong> Sayuran sedikit-sedikit lebih mudah dipakai kalau dipotong kecil. Bakwan, dadar sayur, dan nasi goreng dapat menampungnya.</li>
+<li><strong>Beri satu rasa yang kuat.</strong> Bumbu balado, bumbu kuning, atau saus kecap membuat bahan yang berbeda terasa satu masakan.</li>
+<li><strong>Beli satu bahan penghubung saja.</strong> Misalnya, santan untuk mengubah jagung dan buncis menjadi lodeh. Satu bahan tambahan lebih ringan daripada belanja menu baru dari awal.</li>
+</ul>
+<p>Kalau tetap tidak ketemu, tidak apa-apa. Masak dua lauk kecil yang terpisah. Tidak semua bahan harus dipaksa masuk ke satu piring.</p>
+<h2>Kesalahan yang sering terjadi</h2>
+<p><strong>Menunggu cukup banyak.</strong> Setengah ikat bayam sering disimpan dengan harapan nanti ditambah. Besoknya bayam itu sudah menguning. Lebih baik masak sedikit hari ini.</p>
+<p><strong>Menaruh belanjaan baru di depan.</strong> Bahan lama terdorong ke belakang dan hilang dari pandangan. Saat pulang belanja, pindahkan yang lama ke depan lebih dulu.</p>
+<p><strong>Mencuci semua sayur sekaligus.</strong> Sayuran daun yang disimpan basah biasanya lebih cepat busuk. Cuci saat akan dimasak. Kalau terlanjur dicuci, keringkan dulu sebelum disimpan.</p>
+<p><strong>Membeli karena murah, tanpa tahu akan dimasak kapan.</strong> Tiga ikat kangkung dengan harga dua tetap rugi kalau satu ikat berakhir di tempat sampah.</p>
+<h2>Kurang cantik dan sudah rusak itu berbeda</h2>
+<p>Tomat yang bentuknya tidak rata tetap bisa menjadi sambal atau saus. Wortel bercabang rasanya tetap wortel. Namun, bahan yang berjamur, berlendir, atau berbau tidak biasa sebaiknya tidak dimasak, walaupun sayang. Menghabiskan bahan adalah kebiasaan baik, tetapi tidak perlu sampai mengambil risiko.</p>
+<h2>Kebiasaan dua menit setiap malam</h2>
+<p>Sebelum tidur, buka kulkas dan pilih satu bahan untuk besok. Tulis di kertas dan tempel di pintunya: &quot;Besok: terong.&quot; Tidak perlu menulis resep.</p>
+<p>Kebiasaan ini membantu karena keputusan terberat sudah selesai sebelum pagi yang sibuk. Anda juga masih sempat memindahkan ayam atau ikan dari freezer ke kulkas agar mencair perlahan.</p>
+<p>Kalau di rumah ada anak yang sudah besar, ajak bergantian memilih. Tawarkan dua masakan dari bahan yang sama, misalnya terong balado atau terong kecap. Pilihannya tetap ada, bahannya tetap terpakai.</p>
 <h2>Yang sedang kami siapkan</h2>
-<p>Pawonee dirancang untuk menyarankan masakan dari bahan yang tersedia, dengan mendahulukan yang harus segera dipakai. Resep yang memuat alergi atau pantangan keluarga tidak akan ditampilkan. Tahap awalnya dimulai dari 12 resep.</p>
-<p>Pawonee belum dibuka untuk umum. Bahan apa yang paling sering tersisa di dapur Anda?</p>
+<p>Pawonee dirancang untuk menyarankan masakan dari bahan yang tersedia, dengan mendahulukan yang harus segera dipakai. Resep yang memuat alergi atau pantangan keluarga dirancang agar tidak ditampilkan. Tahap awalnya dimulai dari 12 resep, dengan paling banyak lima saran setiap kali.</p>
+<p>Pawonee belum dibuka untuk umum. Sambil menunggu, selembar kertas di pintu kulkas sudah bisa mengerjakan sebagian tugasnya. Coba mulai malam ini, dengan satu bahan saja.</p>
+`},{judul:`Sayur kurang cantik: mana yang dimasak, mana yang dibuang`,ringkas:`Cara membedakan sayur dan buah yang hanya jelek rupanya dari yang sudah rusak, plus ide masakannya.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`2`,draf:!1,id:`sayur-kurang-cantik-masih-layak-dimasak`,situs:`pawonee`,menit:5,html:`<p>Di sudut lapak sayur sering ada satu keranjang yang harganya lebih murah. Isinya tomat penyok, wortel bercabang, dan cabai yang bengkok. Banyak orang ragu mengambilnya. Murah, tetapi apakah masih baik?</p>
+<p>Jawabannya bergantung pada apa yang salah dengan bahan itu. Bentuk yang aneh adalah satu hal. Pembusukan adalah hal lain.</p>
+<h2>Apa yang dimaksud grade 2?</h2>
+<p>Pedagang dan petani biasa memilah hasil panen menurut ukuran, bentuk, warna, dan kemulusan kulit. Yang tampilannya paling seragam masuk kelas atas. Sisanya sering disebut grade 2, atau dalam obrolan pasar cukup disebut &quot;sortiran&quot;.</p>
+<p>Batasnya bisa berbeda di setiap tempat. Karena itu, jangan membeli hanya berdasarkan sebutan. Keranjang sortiran bisa berisi wortel bengkok yang masih segar, bisa juga berisi barang yang sudah mulai busuk. Anda tetap perlu memeriksanya satu per satu.</p>
+<blockquote>
+<p>Harga murah baru terasa murah kalau isinya benar-benar bisa dimasak.</p>
+</blockquote>
+<h2>Periksa dengan tiga cara</h2>
+<p><strong>Lihat.</strong> Cari jamur, cairan yang merembes, lendir, dan luka terbuka. Balik bahannya, karena bagian bawah sering luput. Lihat juga dasar keranjang atau kantongnya. Kalau basah, biasanya ada yang bocor.</p>
+<p><strong>Pegang.</strong> Tekan pelan. Wortel, kentang, dan kol seharusnya keras. Tomat matang boleh empuk, tetapi kulitnya masih utuh dan tidak berair.</p>
+<p><strong>Perhatikan baunya.</strong> Bau asam, apak, atau busuk yang tercium saat kantong dibuka sudah cukup menjadi tanda. Jangan menghirup dari dekat bahan yang tampak berjamur.</p>
+<p>Ada satu batas penting. Penampilan dan bau tidak dapat menunjukkan semua kuman. Bahan yang lolos pemeriksaan tetap harus dicuci, disimpan dengan benar, dan dimasak sampai matang.</p>
+<h2>Masak, potong, atau buang?</h2>
+<table>
+<thead>
+<tr>
+<th>Yang terlihat</th>
+<th>Keputusan</th>
+<th>Catatan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bengkok, kecil, bercabang</td>
+<td>Masak</td>
+<td>Hanya soal bentuk</td>
+</tr>
+<tr>
+<td>Kulit lecet kering</td>
+<td>Kupas, lalu masak</td>
+<td>Periksa bagian dalamnya</td>
+</tr>
+<tr>
+<td>Memar kecil, masih segar</td>
+<td>Potong bagiannya, segera masak</td>
+<td>Jangan disimpan lama</td>
+</tr>
+<tr>
+<td>Sayur daun agak lemas</td>
+<td>Masak hari ini</td>
+<td>Pastikan tidak berlendir</td>
+</tr>
+<tr>
+<td>Berjamur</td>
+<td>Buang</td>
+<td>Paling aman untuk dapur rumah</td>
+</tr>
+<tr>
+<td>Berlendir, bocor, berbau busuk</td>
+<td>Buang</td>
+<td>Jangan dicicipi</td>
+</tr>
+</tbody></table>
+<h3>Mengapa yang berjamur dibuang saja?</h3>
+<p>Pada bahan yang lunak dan berair, bagian yang terkena bisa lebih luas daripada bercak yang terlihat. Membuang permukaannya belum tentu cukup. Ini berlaku untuk tomat, timun, terong, pepaya, dan buah lunak lainnya.</p>
+<p>Anda mungkin pernah mendengar bahwa sayuran keras masih bisa diselamatkan dengan memotong cukup jauh dari jamurnya. Cara itu perlu ketelitian, dan pisaunya mudah menyebarkan jamur ke bagian yang bersih. Untuk dapur sehari-hari, aturan &quot;berjamur berarti buang&quot; lebih mudah dijalankan oleh semua orang di rumah.</p>
+<p>Masukkan bahan berjamur ke kantong, ikat, lalu buang. Setelah itu, bersihkan wadahnya dan periksa bahan yang bersentuhan dengannya.</p>
+<h2>Kentang punya aturan sendiri</h2>
+<p>Kentang yang menghijau atau bertunas memerlukan perhatian lebih. Warna hijau dan tunas dapat menjadi tanda meningkatnya zat alami yang tidak baik bagi tubuh. Memasaknya tidak bisa diandalkan untuk menghilangkan zat itu.</p>
+<p>Pilihan paling hati-hati adalah tidak memakai kentang yang jelas menghijau, banyak bertunas, keriput, atau terasa pahit. Jangan menyajikannya untuk anak kecil. Agar tidak sering terjadi, simpan kentang di tempat gelap, sejuk, dan berangin, serta beli secukupnya.</p>
+<h2>Dari keranjang sortiran ke piring</h2>
+<p>Bahan yang kurang cantik paling cocok untuk masakan yang memang mengubah bentuknya. Di dalam sambal, tidak ada yang tahu tomatnya dulu penyok.</p>
+<ul>
+<li><strong>Tomat penyok yang masih segar:</strong> sambal tomat, bumbu balado, kuah asam-manis.</li>
+<li><strong>Wortel bengkok:</strong> sup, bakwan, isian risoles, tumis serut.</li>
+<li><strong>Terong kecil atau berbekas gores:</strong> balado, sayur lodeh, terong kecap.</li>
+<li><strong>Cabai bengkok:</strong> sambal, bumbu merah.</li>
+<li><strong>Kol dengan daun luar sobek:</strong> lepas daun luarnya, lalu pakai untuk sup atau orak-arik.</li>
+<li><strong>Bayam agak lemas:</strong> bening atau dadar bayam, dimasak hari itu juga.</li>
+<li><strong>Pisang berbintik cokelat:</strong> pisang goreng, kolak, bolu kukus.</li>
+<li><strong>Pepaya matang yang memar sedikit:</strong> buang bagian memarnya, lalu segera makan sisanya.</li>
+</ul>
+<p>Untuk lalapan, asinan, dan buah potong, pilih bahan yang kondisinya paling baik. Makanan ini tidak melewati api, jadi bahan yang meragukan tidak cocok di sini.</p>
+<h2>Contoh: satu kilogram tomat sortiran</h2>
+<p>Misalnya, tomat biasa dijual Rp14.000 per kilogram dan tomat sortiran Rp8.000. Ini angka contoh, bukan harga pasar.</p>
+<p>Di rumah, 200 gram tomat sortiran ternyata harus dibuang. Yang terpakai tinggal 800 gram. Harga sebenarnya menjadi Rp8.000 dibagi 0,8 kilogram, yaitu Rp10.000 per kilogram. Masih lebih hemat.</p>
+<p>Kalau yang terbuang setengahnya, harga sebenarnya menjadi Rp16.000 per kilogram. Itu lebih mahal daripada tomat biasa. Jadi, selisih harga perlu dibandingkan dengan berapa banyak yang benar-benar masuk ke wajan.</p>
+<h2>Setelah sampai di rumah</h2>
+<ol>
+<li><strong>Pilah hari itu juga.</strong> Pisahkan yang mulus, yang memar, dan yang harus dibuang. Satu tomat bocor bisa mengotori yang lain.</li>
+<li><strong>Masak yang memar lebih dulu.</strong> Jangan menumpuk bahan ini untuk akhir pekan.</li>
+<li><strong>Cuci di bawah air mengalir sebelum dipotong.</strong> Kotoran di kulit dapat terbawa pisau ke bagian dalam. Jangan memakai sabun cuci piring untuk bahan makanan.</li>
+<li><strong>Pisahkan dari daging dan ikan mentah.</strong> Pakai talenan dan pisau yang bersih.</li>
+<li><strong>Simpan yang sudah dipotong di kulkas dalam wadah tertutup.</strong> Pakai secepatnya.</li>
+<li><strong>Olah kelebihannya.</strong> Tomat dapat dimasak menjadi saus, didinginkan, lalu dibekukan dalam kantong kecil.</li>
+</ol>
+<p>Beli sebanyak yang sanggup Anda olah dalam satu atau dua hari. Lima kilogram tomat murah memerlukan waktu, gas, dan ruang di freezer. Kalau salah satunya tidak ada, setengah kilogram sudah cukup.</p>
+<h2>Kapan sebaiknya tidak mengambil risiko?</h2>
+<p>Kalau Anda memasak untuk bayi, ibu hamil, orang lanjut usia, atau orang yang sedang sakit, lebih baik gunakan bahan yang kondisinya jelas baik. Untuk pertanyaan tentang makanan yang sesuai dengan kondisi kesehatan mereka, tanyakan kepada tenaga kesehatan.</p>
+<p>Bagi siapa pun, jangan mencicipi bahan yang meragukan untuk memastikan. Kalau Anda sudah berdiri lama di depan tempat sampah sambil menimbang-nimbang, buang saja.</p>
+<h2>Yang sedang kami siapkan</h2>
+<p>Pawonee, asisten memasak dari ChefGenie, dirancang untuk mengutamakan bahan yang hampir kedaluwarsa dan bahan grade 2. Tahap awalnya disiapkan dengan 12 resep untuk bahan seperti ini. Pawonee belum dibuka untuk umum, dan keputusan layak atau tidaknya bahan tetap perlu Anda ambil dengan melihat langsung.</p>
+<p>Lain kali melewati keranjang sortiran, berhentilah sebentar. Balik tomatnya, tekan pelan, dan bayangkan sambalnya. Kalau ketiganya cocok, bawa pulang.</p>
+`},{judul:`Menu seminggu dengan Rp300.000: contoh dan cara menyusunnya`,ringkas:`Contoh menu tujuh hari untuk empat orang, daftar belanja, dan cara memakai satu bahan untuk beberapa masakan.`,kategori:`Cerita Dapur`,tanggal:`2026-12-23`,urut:`3`,draf:!1,id:`menu-seminggu-anggaran-terbatas`,situs:`pawonee`,menit:5,html:`<p>Hari Senin uang belanja masih terasa longgar. Hari Kamis mulai dihitung. Hari Sabtu, yang tersisa di dompet dan di kulkas sama-sama tanggung.</p>
+<p>Menyusun menu untuk seminggu dapat membantu, asalkan menunya cukup lentur. Di bawah ini ada satu contoh lengkap yang bisa Anda bongkar dan sesuaikan.</p>
+<h2>Batas contoh ini</h2>
+<p>Contohnya untuk empat orang, satu kali masak utama setiap hari, dengan anggaran Rp300.000 seminggu. Semua harga di tulisan ini adalah angka contoh. Harga di tempat Anda bisa lebih rendah atau lebih tinggi.</p>
+<p>Beras, minyak, gas, kecap, garam, dan gula tidak termasuk. Barang-barang itu biasanya dibeli untuk pemakaian lebih dari seminggu, jadi catat di pos yang terpisah. Sarapan dan jajan juga belum dihitung.</p>
+<h2>Bagi uangnya sebelum memilih menu</h2>
+<table>
+<thead>
+<tr>
+<th>Pos</th>
+<th>Isi</th>
+<th>Angka contoh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lauk</td>
+<td>Ayam 1 ekor, telur 1 kg, tempe 4 papan, tahu 2 bungkus, ikan ½ kg</td>
+<td>Rp128.000</td>
+</tr>
+<tr>
+<td>Sayur</td>
+<td>Bayam, kangkung, wortel, kol, tauge, buncis, tomat, jagung, daun bawang</td>
+<td>Rp58.000</td>
+</tr>
+<tr>
+<td>Bumbu</td>
+<td>Bawang merah, bawang putih, cabai, santan</td>
+<td>Rp42.000</td>
+</tr>
+<tr>
+<td>Buah</td>
+<td>Pisang dan pepaya</td>
+<td>Rp30.000</td>
+</tr>
+<tr>
+<td>Cadangan</td>
+<td>Jangan dibelanjakan dulu</td>
+<td>Rp42.000</td>
+</tr>
+</tbody></table>
+<p>Jumlahnya Rp300.000. Pos lauk terdiri atas ayam Rp40.000, telur Rp30.000, tempe Rp24.000, tahu Rp12.000, dan ikan Rp22.000.</p>
+<p>Cadangan sering dianggap tidak perlu, padahal harga cabai bisa naik atau tamu bisa datang. Kalau uangnya utuh sampai akhir minggu, pindahkan ke pos beras dan minyak.</p>
+<h2>Menu tujuh hari</h2>
+<ul>
+<li><strong>Senin:</strong> ikan kembung goreng, sayur bening bayam dan jagung, sambal tomat.</li>
+<li><strong>Selasa:</strong> tumis kangkung, orek tempe.</li>
+<li><strong>Rabu:</strong> sup ayam dengan wortel dan kol, tahu goreng.</li>
+<li><strong>Kamis:</strong> tahu telur dengan tauge dan saus kecap.</li>
+<li><strong>Jumat:</strong> ayam bumbu kuning, tumis buncis dan wortel.</li>
+<li><strong>Sabtu:</strong> telur balado, lodeh kol, jagung, dan tempe.</li>
+<li><strong>Minggu:</strong> nasi goreng telur dengan sisa sayur, tempe goreng.</li>
+</ul>
+<p>Buah dibagi sepanjang minggu. Pisang yang masih agak hijau bisa menunggu, sedangkan pepaya matang didahulukan.</p>
+<h2>Mengapa urutannya begitu?</h2>
+<p>Bayam dan kangkung muncul pada dua hari pertama karena cepat layu. Kol dan wortel mengisi pertengahan sampai akhir minggu. Ikan dimasak lebih awal, atau langsung dibekukan kalau Anda belum sempat memasaknya.</p>
+<p>Hari Minggu sengaja dibuat longgar. Nasi goreng bisa menerima hampir semua sisa sayur: sepotong wortel, beberapa lembar kol, atau daun bawang terakhir. Kalau tidak ada sisa, telur dan tempe sudah cukup.</p>
+<blockquote>
+<p>Sisakan satu hari tanpa menu pasti, supaya bahan yang tertinggal punya tempat.</p>
+</blockquote>
+<h2>Satu bahan, beberapa masakan</h2>
+<p>Bagian ini yang paling banyak menghemat. Setiap bahan besar sebaiknya sudah punya dua tujuan sebelum dibeli.</p>
+<p><strong>Ayam satu ekor.</strong> Minta dipotong kecil. Setengahnya untuk sup hari Rabu, setengahnya untuk bumbu kuning hari Jumat. Bagian yang banyak tulangnya masuk ke sup agar kuahnya gurih. Bungkus terpisah dan bekukan pada hari belanja.</p>
+<p><strong>Telur sekitar 16 butir.</strong> Empat untuk tahu telur, enam untuk balado, tiga untuk nasi goreng. Tersisa tiga butir untuk sarapan atau hari darurat. Jumlah butir per kilogram berubah menurut ukuran telurnya.</p>
+<p><strong>Tempe empat papan.</strong> Dua untuk orek, satu untuk lodeh, satu digoreng hari Minggu. Dengan bumbu yang berbeda, orang rumah tidak merasa makan tempe terus.</p>
+<p><strong>Kol satu butir.</strong> Dipakai pada Rabu, Sabtu, dan Minggu. Lepas daunnya dari luar, jangan langsung dibelah, supaya sisanya lebih awet.</p>
+<p><strong>Tomat setengah kilogram.</strong> Sebagian untuk sambal, sebagian untuk sup, sisanya untuk bumbu balado. Tomat yang paling lembek dipakai lebih dulu.</p>
+<h2>Belanja dua kali lebih masuk akal</h2>
+<p>Membeli semuanya pada satu hari memang praktis, tetapi tahu dan tauge tidak akan bertahan baik sampai akhir minggu. Bagi menjadi dua:</p>
+<ol>
+<li><strong>Belanja besar, misalnya Minggu pagi, Rp224.000.</strong> Ayam, ikan, telur, dua papan tempe, sayur, bumbu, dan buah.</li>
+<li><strong>Belanja kecil hari Rabu, Rp34.000.</strong> Tahu, dua papan tempe lagi, tauge, dan buncis.</li>
+</ol>
+<p>Total belanjanya Rp258.000. Tambah cadangan Rp42.000, kembali ke Rp300.000.</p>
+<p>Kalau pasar jauh dan Anda hanya bisa belanja sekali, ganti tauge dengan sayur yang lebih tahan, misalnya labu siam. Tahu bisa diganti telur atau tempe yang dibekukan.</p>
+<h2>Yang perlu dijaga saat memakai ulang</h2>
+<p>Memakai ulang bahan tidak sama dengan memanaskan masakan yang sama berkali-kali. Dalam contoh ini, yang dibagi adalah bahan mentahnya. Setiap hari tetap ada masakan baru.</p>
+<p>Kalau ada masakan matang yang tersisa, jangan biarkan seharian di meja. Pindahkan ke wadah dangkal agar cepat dingin, lalu segera simpan di kulkas. Panaskan sampai benar-benar panas sebelum dimakan. Kalau sudah terlalu lama di suhu ruang atau Anda lupa kapan memasaknya, buang.</p>
+<p>Ayam dan ikan beku sebaiknya dicairkan di dalam kulkas, pada wadah yang menampung airnya. Jauhkan dari sayur dan makanan matang. Pindahkan dari freezer pada malam sebelumnya.</p>
+<h2>Kalau anggarannya berbeda</h2>
+<p><strong>Lebih kecil dari contoh.</strong> Ganti ikan atau sebagian ayam dengan telur, tahu, dan tempe. Pertahankan sayurnya. Pilih sayur yang sedang banyak di pasar, karena biasanya lebih murah. Jangan memotong semua pos sekaligus, karena menu yang terlalu hemat sering berakhir dengan jajan di luar.</p>
+<p><strong>Lebih longgar.</strong> Tambah buah atau ganti salah satu lauk. Tidak perlu menambah jenis sayur terlalu banyak, karena makin banyak jenis, makin banyak pula sisa kecil di kulkas.</p>
+<p><strong>Anggota keluarga lebih banyak.</strong> Jangan langsung mengalikan semuanya. Anak kecil makan lebih sedikit daripada remaja. Catat selama seminggu apa yang habis dan apa yang tersisa, lalu sesuaikan minggu berikutnya.</p>
+<h2>Kesalahan yang membuat rencana gagal</h2>
+<ul>
+<li>Menyusun tujuh menu baru yang belum pernah dicoba. Satu menu baru sudah cukup.</li>
+<li>Lupa memeriksa dapur. Bawang putih dibeli lagi, padahal masih ada.</li>
+<li>Tidak memperhitungkan hari sibuk. Taruh menu tercepat pada hari Anda pulang paling malam.</li>
+<li>Merasa gagal karena bertukar hari. Menu Kamis dan Jumat boleh ditukar, selama bahan yang cepat rusak tetap didahulukan.</li>
+</ul>
+<h2>Yang sedang kami siapkan</h2>
+<p>Pawonee dirancang untuk menyarankan masakan dari bahan yang tersedia, dengan mendahulukan yang hampir kedaluwarsa. Takaran tahap awalnya untuk 1 sampai 8 orang. Layanan ini belum dibuka.</p>
+<p>Untuk minggu depan, Anda hanya memerlukan kertas dan sepuluh menit. Tulis dulu isi dapur, lalu tiga masakan yang pasti disukai orang rumah. Empat hari sisanya biasanya lebih mudah diisi.</p>
+`},{judul:`Menghitung modal per porsi untuk warung kecil`,ringkas:`Contoh hitungan nasi ayam dari bahan, bumbu, gas, upah, sampai porsi yang tidak terjual.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`4`,draf:!1,id:`menghitung-modal-per-porsi-warung`,situs:`pawonee`,menit:5,html:`<p>Warung ramai, dagangan hampir habis, tetapi uang di laci terasa tidak bertambah. Salah satu sebab yang sering luput adalah modal per porsi yang dihitung terlalu rendah.</p>
+<p>Biasanya yang diingat hanya ayam dan beras. Gas, plastik, sambal, dan empat bungkus yang tidak laku tidak ikut dicatat. Mari kita hitung semuanya dengan satu contoh.</p>
+<h2>Contoh warung yang kita pakai</h2>
+<p>Misalnya, sebuah warung menyiapkan 40 bungkus nasi ayam setiap hari dan buka 25 hari sebulan. Semua angka di tulisan ini adalah angka contoh untuk menunjukkan caranya. Ganti dengan catatan belanja Anda sendiri.</p>
+<h2>Langkah 1: jumlahkan bahan untuk satu kali masak</h2>
+<p>Lebih mudah menghitung satu kali masak daripada menebak bumbu untuk satu piring.</p>
+<table>
+<thead>
+<tr>
+<th>Bahan</th>
+<th>Hitungan</th>
+<th>Biaya</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Beras</td>
+<td>4 kg × Rp14.000</td>
+<td>Rp56.000</td>
+</tr>
+<tr>
+<td>Ayam</td>
+<td>5 kg × Rp36.000</td>
+<td>Rp180.000</td>
+</tr>
+<tr>
+<td>Tempe</td>
+<td>5 papan × Rp6.000</td>
+<td>Rp30.000</td>
+</tr>
+<tr>
+<td>Sayur</td>
+<td>Belanja harian</td>
+<td>Rp40.000</td>
+</tr>
+<tr>
+<td>Bumbu dan sambal</td>
+<td>Belanja harian</td>
+<td>Rp48.000</td>
+</tr>
+<tr>
+<td>Minyak terpakai</td>
+<td>1 liter</td>
+<td>Rp18.000</td>
+</tr>
+<tr>
+<td>Bungkus</td>
+<td>40 × Rp700</td>
+<td>Rp28.000</td>
+</tr>
+</tbody></table>
+<p>Jumlahnya Rp400.000. Dibagi 40 bungkus, biaya bahan dan bungkusnya Rp10.000 per porsi.</p>
+<h3>Menghitung bumbu tanpa menimbang setiap siung</h3>
+<p>Bumbu sering ditulis &quot;sedikit&quot;, padahal pada contoh ini nilainya Rp48.000 sehari. Cara mudahnya, pisahkan uang belanja bumbu selama seminggu. Jumlahkan bawang, cabai, garam, gula, kecap, dan penyedap yang terpakai, lalu bagi dengan jumlah porsi yang dimasak minggu itu.</p>
+<p>Barang yang tahan lama dihitung sesuai pemakaian. Kalau sebotol kecap habis dalam sepuluh hari, biayanya dibagi sepuluh hari.</p>
+<h2>Langkah 2: masukkan biaya harian</h2>
+<p>Sekarang hitung biaya yang tetap keluar agar warung bisa berjalan.</p>
+<ul>
+<li><strong>Gas:</strong> satu tabung Rp22.000 habis dalam dua hari, jadi Rp11.000 sehari.</li>
+<li><strong>Listrik dan air:</strong> Rp150.000 sebulan dibagi 25 hari, jadi Rp6.000.</li>
+<li><strong>Sewa tempat:</strong> Rp500.000 sebulan dibagi 25 hari, jadi Rp20.000.</li>
+<li><strong>Upah:</strong> Rp80.000 sehari.</li>
+<li><strong>Alat:</strong> kompor dan wajan Rp900.000, diperkirakan dipakai setahun. Dibagi 300 hari, jadi Rp3.000.</li>
+</ul>
+<p>Jumlahnya Rp120.000 sehari. Dibagi 40 porsi, hasilnya Rp3.000 per porsi.</p>
+<p>Untuk gas, tulis tanggal pemasangan di selembar selotip dan tempel di tabung. Setelah tiga tabung, Anda sudah punya rata-rata yang lebih baik daripada ingatan.</p>
+<h3>Kalau memasak sendiri, apakah upah tetap dihitung?</h3>
+<p>Ya, sebaiknya ditulis. Anda bekerja sejak subuh, dan tenaga itu ada nilainya. Kalau dibiarkan kosong, keuntungan warung akan terlihat lebih besar daripada kenyataannya. Upahnya juga membantu saat nanti Anda perlu mengajak orang lain bekerja.</p>
+<h2>Langkah 3: hitung yang tidak terjual</h2>
+<p>Total modal sehari adalah Rp400.000 ditambah Rp120.000, yaitu Rp520.000. Kalau dibagi 40 porsi, modalnya Rp13.000.</p>
+<p>Namun, misalnya rata-rata hanya 36 bungkus yang terjual. Empat bungkus sisanya sudah memakai beras, ayam, gas, dan tenaga. Biaya itu harus ditanggung oleh 36 bungkus yang laku:</p>
+<p><strong>Rp520.000 ÷ 36 = sekitar Rp14.444 per porsi terjual.</strong></p>
+<p>Selisihnya Rp1.444 per bungkus dibandingkan dengan hitungan 40 porsi.</p>
+<blockquote>
+<p>Pembagi yang jujur adalah jumlah porsi yang terjual, karena hanya porsi itu yang membawa uang pulang.</p>
+</blockquote>
+<p>Pakai rata-rata dari catatan beberapa minggu. Satu hari hujan tidak cukup untuk dijadikan patokan.</p>
+<h2>Langkah 4: uji harga jualnya</h2>
+<p>Dengan modal harian Rp520.000 dan 36 porsi terjual, kita bandingkan tiga harga.</p>
+<table>
+<thead>
+<tr>
+<th>Harga jual</th>
+<th>Uang masuk</th>
+<th>Sisa setelah modal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rp13.000</td>
+<td>Rp468.000</td>
+<td>Rugi Rp52.000</td>
+</tr>
+<tr>
+<td>Rp15.000</td>
+<td>Rp540.000</td>
+<td>Untung Rp20.000</td>
+</tr>
+<tr>
+<td>Rp17.000</td>
+<td>Rp612.000</td>
+<td>Untung Rp92.000</td>
+</tr>
+</tbody></table>
+<p>Harga Rp13.000 tampak aman kalau Anda hanya mengingat bahan Rp10.000 per porsi. Setelah semuanya dihitung, ternyata rugi. Uangnya mungkin tetap ada di laci, tetapi itu karena upah Rp80.000 belum benar-benar Anda ambil.</p>
+<p>Untuk mencari harga dari target keuntungan, pakai rumus ini:</p>
+<p><strong>Harga jual = modal per porsi ÷ (1 − bagian keuntungan).</strong></p>
+<p>Misalnya, Anda ingin 15 persen dari harga jual menjadi keuntungan. Rp14.444 dibagi 0,85 hasilnya sekitar Rp16.993. Dibulatkan menjadi Rp17.000.</p>
+<p>Perhatikan bahwa menambah 15 persen ke modal akan memberi hasil berbeda, yaitu sekitar Rp16.611. Keduanya boleh dipakai, asalkan Anda tahu artinya dan konsisten.</p>
+<h2>Berapa porsi agar tidak rugi?</h2>
+<p>Kalau semua 40 bungkus sudah dimasak, modal Rp520.000 dibagi harga Rp17.000 hasilnya sekitar 30,6. Artinya, uang modal baru kembali setelah bungkus ke-31 terjual.</p>
+<p>Angka ini berguna di siang hari. Kalau pukul satu baru 20 bungkus yang laku, Anda tahu masih kurang 11 lagi. Anda bisa menawarkan ke pelanggan tetap lebih awal, sebelum makanannya terlalu lama menunggu.</p>
+<h2>Mana yang dihemat lebih dulu?</h2>
+<p>Sebelum mengecilkan potongan ayam, lihat dulu porsi yang tidak laku. Misalnya, Anda memasak 37 bungkus dan tetap menjual 36. Bahan turun menjadi 37 × Rp10.000, yaitu Rp370.000. Biaya harian dianggap tetap Rp120.000, sehingga modalnya Rp490.000.</p>
+<p>Dengan harga Rp17.000, sisa uangnya menjadi Rp122.000. Itu Rp30.000 lebih banyak daripada saat memasak 40 bungkus, tanpa menaikkan harga dan tanpa mengubah isi piring.</p>
+<p>Tentu ada batasnya. Kalau masakan sering habis saat pembeli masih datang, menguranginya justru menghilangkan penjualan. Catat dua hal setiap hari: sisa bungkus dan pukul berapa dagangan habis.</p>
+<p>Porsi sisa jangan dijual lagi keesokan harinya sebagai masakan baru. Kesehatan pembeli dan kepercayaan mereka lebih mahal daripada empat bungkus nasi.</p>
+<h2>Kesalahan yang sering terjadi</h2>
+<ul>
+<li><strong>Memakai berat kotor.</strong> Lima kilogram ayam belum tentu menjadi lima kilogram bahan siap masak. Hitung jumlah potongan yang benar-benar jadi.</li>
+<li><strong>Tidak menghitung ulang saat harga naik.</strong> Kalau ayam naik dari Rp36.000 menjadi Rp42.000, modal bertambah Rp30.000 sehari. Dibagi 36 porsi, kenaikannya sekitar Rp833 per porsi.</li>
+<li><strong>Mengikuti harga tetangga.</strong> Mereka mungkin tidak membayar sewa atau memakai potongan ayam yang berbeda.</li>
+<li><strong>Lupa makan sendiri.</strong> Lauk yang dimakan keluarga tetap keluar dari modal. Catat sebagai belanja rumah.</li>
+</ul>
+<h2>Yang sedang kami siapkan</h2>
+<p>Pawonee juga disiapkan untuk pelaku usaha kuliner kecil, terutama dalam memilih menu dan takaran yang hemat bahan. Tahap awalnya dibatasi sampai delapan porsi. Hitungan modal per porsi seperti di atas belum masuk tahap itu dan belum dijadwalkan, jadi buku catatan masih menjadi alat terbaik.</p>
+<p>Mulailah dengan satu menu yang paling laris. Catat selama tujuh hari: belanja, porsi yang dimasak, dan porsi yang terjual. Dari tiga catatan itu, Anda sudah bisa mengetahui modal sebenarnya.</p>
+`},{judul:`Memasak saat ada anggota keluarga yang alergi makanan`,ringkas:`Tanya jawab tentang membaca label, mencegah bahan tercampur, dan memilih pengganti di dapur rumah.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`5`,draf:!1,id:`memasak-saat-ada-yang-alergi`,situs:`pawonee`,menit:5,html:`<p>Satu wajan bekas menggoreng udang dipakai lagi untuk telur dadar. Bagi sebagian keluarga, itu hal biasa. Bagi keluarga yang salah satu anggotanya alergi udang, wajan itu perlu dicuci dulu sampai bersih.</p>
+<p>Tulisan ini membahas kebiasaan dapur. Untuk memastikan alergi, menentukan pantangan, atau menangani gejalanya, bicarakan dengan dokter. Kalau seseorang sulit bernapas, bengkak di wajah atau tenggorokan, atau tampak akan pingsan setelah makan, segera cari pertolongan medis darurat.</p>
+<h2>Apa yang perlu ditanyakan kepada dokter?</h2>
+<p>Mulailah dengan daftar yang jelas. Tanyakan bahan apa saja yang harus dihindari, seberapa ketat, dan apa yang harus dilakukan bila termakan tanpa sengaja. Tanyakan juga apakah produk dengan tulisan &quot;mungkin mengandung&quot; harus dihindari.</p>
+<p>Jangan menambah pantangan hanya berdasarkan dugaan. Pantangan yang terlalu banyak dapat membuat makanan kurang beragam, terutama untuk anak. Jangan pula mencoba memberi &quot;sedikit saja&quot; di rumah untuk menguji apakah alerginya sudah hilang. Keduanya perlu dibicarakan dengan tenaga kesehatan.</p>
+<p>Tulis hasilnya dengan nama bahan yang jelas dan tempel di dapur. &quot;Tidak boleh makanan laut&quot; masih bisa ditafsirkan berbeda. &quot;Udang, kepiting, terasi&quot; lebih mudah diikuti oleh nenek atau pengasuh.</p>
+<h2>Bagaimana cara membaca label?</h2>
+<p>Baca setiap kali membeli, termasuk produk langganan. Resep pabrik bisa berubah tanpa Anda sadari. Ukuran kemasan atau rasa yang berbeda juga bisa memakai bahan yang berbeda.</p>
+<ol>
+<li><strong>Baca daftar bahan sampai akhir.</strong> Perhatikan bumbu, perisa, dan bahan tambahan.</li>
+<li><strong>Cari keterangan alergen.</strong> Biasanya letaknya dekat daftar bahan, dan nama bahannya sering dicetak tebal.</li>
+<li><strong>Cari peringatan tentang alat atau tempat produksi yang sama.</strong> Ikuti arahan dokter untuk produk seperti ini.</li>
+<li><strong>Baca lagi sebelum memasak.</strong> Pemeriksaan kedua membantu kalau yang berbelanja dan yang memasak adalah orang yang berbeda.</li>
+</ol>
+<p>Tidak adanya peringatan belum menjamin produk itu bebas alergen. Kalau informasinya tidak jelas, tanyakan kepada produsennya atau pilih produk lain. Untuk memeriksa produk kemasan dan aturan labelnya di Indonesia, rujukan resminya adalah Badan Pengawas Obat dan Makanan (BPOM).</p>
+<h2>Bahan apa yang sering bersembunyi?</h2>
+<p>Bahan pemicu tidak selalu tampak di piring. Berikut beberapa contoh yang perlu diperiksa di dapur Indonesia.</p>
+<table>
+<thead>
+<tr>
+<th>Yang dihindari</th>
+<th>Periksa pada</th>
+<th>Mengapa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Udang</td>
+<td>Terasi, petis, kerupuk, bumbu instan</td>
+<td>Bisa berbahan udang</td>
+</tr>
+<tr>
+<td>Kacang tanah</td>
+<td>Bumbu pecel, saus sate, sambal, kue</td>
+<td>Sering sudah digiling halus</td>
+</tr>
+<tr>
+<td>Telur</td>
+<td>Mi, bakso, kue, adonan tepung</td>
+<td>Dipakai sebagai pengikat</td>
+</tr>
+<tr>
+<td>Susu</td>
+<td>Roti, margarin, biskuit, sosis</td>
+<td>Bisa ada dalam campuran</td>
+</tr>
+<tr>
+<td>Kedelai</td>
+<td>Kecap, tahu, tempe, tauco</td>
+<td>Bahan utamanya kedelai</td>
+</tr>
+<tr>
+<td>Gandum</td>
+<td>Kecap, mi, bakwan, tepung bumbu</td>
+<td>Bisa memakai terigu atau gandum</td>
+</tr>
+</tbody></table>
+<p>Daftar ini tidak lengkap. Pada makanan tanpa label, seperti sambal pasar atau kue titipan, tanyakan isinya kepada pembuatnya. Kalau penjual tidak yakin, lebih baik tidak diberikan kepada orang yang alergi.</p>
+<h2>Apakah memasak sampai matang membuatnya aman?</h2>
+<p>Jangan mengandalkan itu. Memanaskan makanan membantu mengurangi kuman, tetapi alergi adalah persoalan yang berbeda. Pemicunya adalah bahan makanan itu sendiri.</p>
+<p>Mengambil udang dari semangkuk capcai juga tidak menyelesaikan masalah. Kuah dan sayurnya sudah tercampur dengan sari udang. Kalau terjadi salah campur, siapkan porsi baru dari awal dengan alat yang bersih.</p>
+<blockquote>
+<p>Untuk orang yang alergi, membuang udangnya dari mangkuk tidak mengembalikan sup menjadi bebas udang.</p>
+</blockquote>
+<h2>Bagaimana mencegah bahan tercampur?</h2>
+<p>Cara paling sederhana adalah memasak satu menu yang aman untuk semua orang. Tidak ada wajan ganda, dan orang yang alergi tidak perlu merasa berbeda di meja makan.</p>
+<p>Kalau tetap ingin memasak dua versi, ikuti urutan ini:</p>
+<ol>
+<li>Cuci tangan dengan air dan sabun.</li>
+<li>Cuci meja, talenan, pisau, panci, dan sendok dengan sabun, lalu bilas. Lap kering saja tidak cukup.</li>
+<li>Masak hidangan yang aman lebih dulu.</li>
+<li>Tutup dan beri tanda sebelum bahan pemicu dikeluarkan.</li>
+<li>Pakai sendok saji yang berbeda, dari dapur sampai meja makan.</li>
+</ol>
+<p><strong>Minyak goreng juga perlu diperhatikan.</strong> Minyak bekas menggoreng udang dapat membawa sisa udang ke tahu atau tempe. Pakai minyak baru dan wajan bersih untuk makanan yang aman.</p>
+<p><strong>Cobek batu dan talenan kayu</strong> lebih sulit dibersihkan karena berpori atau bergores. Lebih mudah menyediakan satu khusus, dengan tanda warna yang dikenali semua orang.</p>
+<p><strong>Di kulkas,</strong> simpan makanan yang aman dalam wadah tertutup di rak atas. Bahan pemicu diletakkan di bawah supaya tidak menetes atau jatuh ke dalamnya. Untuk selai dan sambal, sediakan wadah sendiri agar tidak tercelup sendok yang sudah dipakai.</p>
+<h2>Bagaimana memilih bahan pengganti?</h2>
+<p>Tanyakan dulu apa tugas bahan itu di dalam masakan. Telur dalam perkedel mengikat adonan, sedangkan telur dadar adalah lauknya. Penggantinya pasti berbeda.</p>
+<ul>
+<li><strong>Telur sebagai pengikat perkedel:</strong> coba kentang yang ditumbuk lebih kering dengan sedikit tepung maizena, lalu panggang atau goreng dengan sedikit minyak.</li>
+<li><strong>Susu dalam kuah atau kolak:</strong> coba santan, bila kelapa aman bagi orang tersebut.</li>
+<li><strong>Terasi dalam sambal:</strong> coba bawang goreng dan tomat yang ditumis lama agar tetap gurih.</li>
+<li><strong>Tepung terigu pelapis:</strong> coba tepung beras atau maizena yang labelnya sesuai.</li>
+<li><strong>Kacang tanah dalam saus:</strong> pilih saus lain, misalnya sambal tomat. Jangan langsung mengganti dengan kacang atau biji-bijian lain sebelum bertanya kepada dokter.</li>
+</ul>
+<p>Pengganti rasa belum tentu setara gizinya. Santan, misalnya, tidak dapat dianggap menggantikan manfaat gizi susu. Untuk anak, ibu hamil, atau orang dengan beberapa pantangan, minta bantuan dokter atau ahli gizi untuk menyusun penggantinya.</p>
+<h2>Contoh: satu menu untuk semua</h2>
+<p>Misalnya, seorang anak harus menghindari udang dan telur. Keluarganya biasa makan nasi goreng dengan terasi, udang, dan telur.</p>
+<p>Versi barunya memakai bawang, tomat, ayam, wortel, dan daun bawang. Kecap dan kaldu dibaca labelnya. Terasi dihilangkan. Kerupuk udang juga tidak ditaruh di meja, karena remahnya mudah jatuh ke piring lain. Semua orang makan masakan yang sama.</p>
+<p>Kalau ayah tetap ingin telur, gorenglah paling akhir di wajan lain, setelah porsi anak selesai dan ditutup.</p>
+<h2>Bagaimana saat makan di luar rumah?</h2>
+<p>Sampaikan bahan yang harus dihindari dengan jelas, sebelum memesan. Tanyakan bumbunya, minyaknya, dan apakah alat masaknya dipakai bersama. Saat ramai, warung kecil mungkin tidak dapat memisahkan alat. Jawaban &quot;tidak bisa&quot; justru berguna, karena Anda jadi bisa memilih tempat lain.</p>
+<p>Untuk acara sekolah atau hajatan, membawa bekal sendiri sering lebih tenang. Beri nama pada wadahnya dan beri tahu orang dewasa yang mendampingi.</p>
+<h2>Yang sedang kami siapkan</h2>
+<p>Pawonee dirancang untuk menyaring saran resep menurut alergi dan pantangan yang dicatat, tanpa pengecualian. Layanan ini belum dibuka. Saat tersedia pun, label kemasan dan arahan dokter tetap harus diperiksa, karena aplikasi tidak dapat melihat apa yang sebenarnya masuk ke wajan.</p>
+<p>Langkah kecil untuk hari ini: ambil tiga bumbu yang paling sering Anda pakai, lalu baca labelnya sampai baris terakhir.</p>
+`},{judul:`Bumbu dasar putih, merah, dan kuning: takaran dan masakannya`,ringkas:`Tiga bumbu untuk banyak masakan, lengkap dengan takaran awal, cara membekukan, dan cara memakainya.`,kategori:`Cerita Dapur`,tanggal:`2026-12-23`,urut:`6`,draf:!1,id:`bumbu-dasar-putih-merah-kuning`,situs:`pawonee`,menit:5,html:`<p>Mengupas bawang sepuluh menit tidak terasa berat pada hari libur. Pukul lima pagi, dengan anak yang harus berangkat sekolah, sepuluh menit itu panjang sekali.</p>
+<p>Karena itulah banyak dapur menyiapkan bumbu dasar. Bawang dikupas sekali, dihaluskan sekali, lalu dipakai untuk beberapa masakan. Tiga yang paling sering dibuat adalah putih, merah, dan kuning.</p>
+<h2>Kenali bedanya</h2>
+<table>
+<thead>
+<tr>
+<th>Bumbu</th>
+<th>Isi pokok</th>
+<th>Arah masakan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Putih</td>
+<td>Bawang merah, bawang putih, kemiri</td>
+<td>Opor putih, lodeh, tumisan</td>
+</tr>
+<tr>
+<td>Merah</td>
+<td>Cabai merah, bawang, tomat</td>
+<td>Balado, sambal goreng, nasi goreng</td>
+</tr>
+<tr>
+<td>Kuning</td>
+<td>Isi bumbu putih, kunyit, jahe</td>
+<td>Soto, ayam goreng, pepes, acar</td>
+</tr>
+</tbody></table>
+<p>Setiap keluarga punya resep sendiri. Ada yang menambahkan ketumbar ke bumbu putih, ada yang tidak. Takaran di bawah ini adalah titik awal untuk dicoba, dan boleh Anda ubah setelah masakan pertama.</p>
+<h2>Takaran awal</h2>
+<p>Semua berat dihitung setelah bahan dikupas dan dibersihkan. Kalau belum punya timbangan, bawalah catatan ini ke pasar dan minta bahannya ditimbang, lalu lebihkan sedikit untuk kulitnya.</p>
+<h3>Bumbu putih</h3>
+<ul>
+<li>250 gram bawang merah</li>
+<li>125 gram bawang putih</li>
+<li>50 gram kemiri, disangrai</li>
+<li>2 sendok teh garam</li>
+<li>75 mililiter minyak untuk menumis</li>
+</ul>
+<p>Perbandingan mudahnya: dua bagian bawang merah untuk satu bagian bawang putih. Kalau bawang putihnya terlalu banyak, rasanya bisa menutupi bumbu lain.</p>
+<h3>Bumbu merah</h3>
+<ul>
+<li>250 gram cabai merah besar</li>
+<li>150 gram bawang merah</li>
+<li>50 gram bawang putih</li>
+<li>100 gram tomat</li>
+<li>2 sendok teh garam</li>
+<li>75 mililiter minyak untuk menumis</li>
+</ul>
+<p>Cabai merah besar memberi warna tanpa terlalu pedas. Kalau keluarga suka pedas, tambahkan cabai rawit saat memasak. Dengan begitu, satu stok bisa dipakai untuk anak dan orang dewasa.</p>
+<h3>Bumbu kuning</h3>
+<ul>
+<li>250 gram bawang merah</li>
+<li>125 gram bawang putih</li>
+<li>50 gram kemiri, disangrai</li>
+<li>40 gram kunyit</li>
+<li>20 gram jahe</li>
+<li>2 sendok teh garam</li>
+<li>75 mililiter minyak untuk menumis</li>
+</ul>
+<p>Jangan menambah kunyit hanya supaya warnanya lebih kuat. Terlalu banyak kunyit membuat bumbu terasa getir.</p>
+<h2>Cara membuatnya</h2>
+<ol>
+<li><strong>Cuci tangan, alat, dan bahan.</strong> Buang bawang atau cabai yang berjamur, lembek, atau berlendir. Jangan memasukkan bahan yang meragukan ke stok yang akan dipakai berkali-kali.</li>
+<li><strong>Sangrai kemiri sampai matang.</strong> Kemiri mentah tidak untuk dimakan. Kecilkan api supaya bagian luarnya tidak keburu gosong.</li>
+<li><strong>Haluskan.</strong> Potong kecil dulu agar blender tidak berat. Pakai sebagian minyak dari takaran, jangan banyak air, karena air membuat proses menumis lebih lama.</li>
+<li><strong>Tumis dengan api kecil sampai sedang.</strong> Aduk terus. Bumbu siap ketika bau langunya hilang, warnanya lebih tua, dan minyak mulai terpisah di tepi wajan.</li>
+<li><strong>Dinginkan cepat.</strong> Ratakan tipis di wadah lebar yang bersih. Jangan ditinggal di meja sampai malam.</li>
+<li><strong>Bagi dan bekukan.</strong> Masukkan ke freezer pada hari yang sama.</li>
+</ol>
+<p>Bagian yang paling sering terburu-buru adalah menumis. Bumbu yang belum matang akan terasa langu di semua masakan yang memakainya. Sediakan waktu, dan jangan membesarkan api untuk mempercepatnya.</p>
+<h2>Simpan beku, jangan di rak dapur</h2>
+<p>Ada anggapan bahwa bumbu akan awet di suhu ruang asalkan permukaannya tertutup minyak. Jangan memakai cara ini. Minyak memang menghalangi udara, tetapi ada kuman berbahaya yang justru dapat tumbuh tanpa udara, termasuk pada campuran bawang putih dan minyak. Bumbu yang tercemar juga belum tentu berubah bau atau rasanya.</p>
+<blockquote>
+<p>Minyak di atas bumbu bukan segel pengaman; tempat stok bumbu buatan rumah adalah freezer.</p>
+</blockquote>
+<p>Cara menyimpannya:</p>
+<ul>
+<li><strong>Takar per sekali masak.</strong> Dua sendok makan per bungkus lebih berguna daripada satu stoples besar.</li>
+<li><strong>Pipihkan dalam kantong.</strong> Bumbu tipis lebih cepat beku dan mudah dipatahkan.</li>
+<li><strong>Atau pakai cetakan es bertutup.</strong> Setelah beku, pindahkan ke kantong agar baunya tidak menyebar.</li>
+<li><strong>Tulis nama dan tanggal.</strong> Bumbu putih dan kuning yang beku kadang sulit dibedakan.</li>
+<li><strong>Ambil seperlunya.</strong> Bungkus yang sudah mencair langsung dimasak, jangan dibekukan lagi.</li>
+</ul>
+<p>Tidak punya freezer? Buat secukupnya untuk hari itu. Anda tetap bisa menghemat waktu dengan mengupas bawang untuk keesokan harinya dan menyimpannya di kulkas dalam wadah kering tertutup, tanpa minyak.</p>
+<p>Buang bumbu yang berjamur, menggembung kemasannya, atau berbau aneh. Kalau bumbu pernah tertinggal lama di suhu ruang, buang juga walaupun tampak baik. Jangan mencicipinya untuk memastikan.</p>
+<h2>Dari stok menjadi masakan</h2>
+<p>Sebagai awal, pakai sekitar dua sendok makan bumbu untuk setengah kilogram bahan utama. Masakan berkuah banyak biasanya perlu lebih. Karena bumbunya sudah bergaram, cicipi masakan matang sebelum menambah garam lagi.</p>
+<h3>Dari bumbu putih</h3>
+<ul>
+<li><strong>Lodeh:</strong> tambah daun salam, lengkuas, santan, labu siam, dan kacang panjang.</li>
+<li><strong>Opor putih:</strong> tambah ketumbar, serai, daun jeruk, santan, dan ayam.</li>
+<li><strong>Tumis buncis:</strong> satu sendok makan bumbu sudah cukup untuk satu wajan kecil.</li>
+</ul>
+<h3>Dari bumbu merah</h3>
+<ul>
+<li><strong>Telur atau terong balado:</strong> tambah sedikit gula dan air jeruk limau.</li>
+<li><strong>Sambal goreng kentang:</strong> tambah lengkuas, daun salam, dan santan.</li>
+<li><strong>Nasi goreng merah:</strong> tumis bumbu dulu, masukkan telur, lalu nasi.</li>
+</ul>
+<h3>Dari bumbu kuning</h3>
+<ul>
+<li><strong>Ayam goreng:</strong> ungkep ayam dengan bumbu, serai, daun salam, dan sedikit air sampai matang, lalu goreng.</li>
+<li><strong>Soto ayam:</strong> tambah serai, daun jeruk, dan kaldu.</li>
+<li><strong>Pepes tahu atau ikan:</strong> tambah tomat, kemangi, dan daun salam, lalu kukus sampai matang.</li>
+<li><strong>Acar kuning:</strong> tambah cuka, gula, wortel, dan timun.</li>
+</ul>
+<p>Rempah daun dan batang sebaiknya dimasukkan saat memasak. Dengan begitu, bumbu dasarnya tetap netral dan bisa dibawa ke mana saja.</p>
+<h2>Kalau hasilnya kurang pas</h2>
+<p><strong>Terlalu pedas.</strong> Tambahkan bumbu putih, tomat, atau santan. Lain kali buang biji cabainya.</p>
+<p><strong>Terasa getir.</strong> Mungkin bawang atau kemirinya gosong, atau kunyitnya terlalu banyak. Rasa gosong sulit ditutup, jadi lebih baik membuat ulang sedikit.</p>
+<p><strong>Masih langu.</strong> Tumis lagi dengan api kecil sebelum bahan lain dimasukkan.</p>
+<p><strong>Semua masakan terasa mirip.</strong> Biasanya karena rempah tambahannya selalu sama. Bedakan dengan daun jeruk, serai, ketumbar, atau asam.</p>
+<h2>Mulai dari satu warna saja</h2>
+<p>Tidak perlu membuat ketiganya dalam satu hari. Lihat masakan yang paling sering muncul di rumah. Kalau sering balado, mulai dari merah. Kalau sering soto dan ayam goreng, mulai dari kuning.</p>
+<p>Buat setengah takaran untuk percobaan pertama. Setelah dua kali memasak, tulis perubahan yang Anda suka di dekat resepnya. Dari situlah bumbu dasar versi rumah Anda terbentuk.</p>
+<h2>Yang sedang kami siapkan</h2>
+<p>Pawonee dirancang untuk menyarankan masakan dari bahan yang sudah ada, dengan takaran untuk 1 sampai 8 orang. Tahap awalnya disiapkan dengan 12 resep dan belum dibuka untuk umum. Sementara itu, beberapa bungkus bumbu berlabel di freezer sudah bisa membuat pagi berikutnya lebih ringan.</p>
 `}],dt=e=>new Date(`${e}T00:00:00`).toLocaleDateString(`id-ID`,{day:`numeric`,month:`long`,year:`numeric`}),ft=e=>h[e.situs]??b,pt=ut.length>0;function mt({d:e,kecuali:t}){let n=t?ut.filter(e=>e!==t).slice(0,3):e===b?ut.slice(0,6):ut;return n.length?w.jsx(`section`,{className:`artikel-daftar`,id:t?void 0:`artikel`,"aria-labelledby":`j-artikel`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-artikel`,judul:t?`Baca juga`:e===b?`Cerita dan pengetahuan dari ekosistem`:`Artikel ${e.nama}`}),w.jsx(`ul`,{children:n.map(t=>w.jsxs(`li`,{style:{"--accent":ft(t).aksen},children:[w.jsxs(`p`,{className:`artikel-info`,children:[w.jsx(`b`,{children:t.kategori}),e===b&&t.situs!==`chefgenie`?`${ft(t).nama}, `:``,dt(t.tanggal)]}),w.jsx(`h3`,{children:t.judul}),w.jsx(`p`,{children:t.ringkas}),w.jsx(nt,{href:ft(t)===e?`./artikel/${t.id}/`:`${g(ft(t))}artikel/${t.id}/`,"aria-label":`Baca: ${t.judul}`,children:`Baca artikel`})]},t.situs+t.id))})]})}):null}var ht=new URL(`alur-lumbung-BYld3kNx.webp`,import.meta.url).href,gt=new URL(`alur-pasaree-7xvOv38d.webp`,import.meta.url).href,_t=new URL(`alur-pawonee-mcNc1tcA.webp`,import.meta.url).href,vt=new URL(`alur-pedaree-MxTGH7-5.webp`,import.meta.url).href,yt=new URL(`alur-titeny-BCtvvCBZ.webp`,import.meta.url).href,bt=new URL(`alur-titipo-BtzFmUeu.webp`,import.meta.url).href,xt=new URL(`daun-zaRriPNJ.webp`,import.meta.url).href,St=Object.assign({"../aset/alur-lumbung.webp":ht,"../aset/alur-pasaree.webp":gt,"../aset/alur-pawonee.webp":_t,"../aset/alur-pedaree.webp":vt,"../aset/alur-titeny.webp":yt,"../aset/alur-titipo.webp":bt});function Ct({aktif:e,judul:t}){return w.jsxs(`section`,{className:`perjalanan`,id:`perjalanan`,"aria-labelledby":`j-perjalanan`,children:[w.jsx(`img`,{className:`daun kiri`,src:xt,alt:``,loading:`lazy`}),w.jsx(`img`,{className:`daun kanan`,src:xt,alt:``,loading:`lazy`}),w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-perjalanan`,label:`Perjalanan Pangan ChefGenie`,judul:t}),w.jsx(`ol`,{className:`alur`,children:y.map(([t,n],r)=>w.jsxs(`li`,{className:t===e?`aktif`:void 0,children:[w.jsx(`img`,{src:St[`../aset/alur-${t}.webp`],alt:``,width:`456`,height:`318`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsxs(`h3`,{children:[w.jsx(`span`,{className:`nomor`,children:r+1}),t===e?h[t].nama:w.jsx(`a`,{href:g(h[t]),children:h[t].nama})]}),w.jsx(`p`,{children:n})]})]},t))}),w.jsxs(`p`,{className:`siklus`,children:[w.jsx(lt,{n:`daur`}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:`Siklus berkelanjutan:`}),` wawasan dari Titeny membantu keputusan produksi, distribusi, dan konsumsi berikutnya.`]})]}),w.jsx(`p`,{className:`catatan`,children:`Ini rancangan alur. Sambungan data dan transaksi antarlayanan masih kami siapkan.`})]})]})}var wt=Object.assign({"../aset/kartu-lumbung.webp":l,"../aset/kartu-pasaree.webp":u,"../aset/kartu-pawonee.webp":d,"../aset/kartu-pedaree.webp":f,"../aset/kartu-titeny.webp":p,"../aset/kartu-titipo.webp":m}),Tt=`pawonee`,Et=document.documentElement.dataset.artikel;c.createRoot(document.getElementById(`root`)).render(Et?w.jsx(function({d:e,id:t}){let n=ut.find(n=>n.id===t&&ft(n)===e),r=C.useRef(null),[i,a]=C.useState(null),[o,s]=C.useState(null);return C.useEffect(()=>{let e=()=>{let e=getSelection(),t=e.toString().replace(/\s+/g,` `).trim();if(e.isCollapsed||!r.current?.contains(e.anchorNode)||!r.current.contains(e.focusNode)||t.length<12||t.length>280)return a(null);let n=e.getRangeAt(0).getBoundingClientRect();a({teks:t,x:Math.min(Math.max(n.left+n.width/2,100),innerWidth-100)+scrollX,y:n.bottom+scrollY+12})};return document.addEventListener(`selectionchange`,e),()=>document.removeEventListener(`selectionchange`,e)},[]),w.jsxs(w.Fragment,{children:[w.jsx(at,{d:e,artikel:n,ajakan:[`#ajakan`,e===b?`Ikut Membangun`:`Beri Masukan`],menu:[[`#artikel`,`Artikel`],[`#perjalanan`,`Ekosistem`]]}),w.jsxs(`main`,{style:{"--accent":e.aksen},children:[w.jsxs(`article`,{className:`artikel`,children:[w.jsxs(`header`,{children:[w.jsx(rt,{ikon:e===b?`hemat`:n.situs,children:n.kategori}),w.jsx(`h1`,{children:n.judul}),w.jsx(`p`,{className:`pembuka-teks`,children:n.ringkas}),w.jsxs(`div`,{className:`artikel-alat`,children:[w.jsxs(`p`,{children:[dt(n.tanggal),`, `,n.menit,` menit baca`]}),w.jsx(k,{d:e,artikel:n,kelas:`tombol kedua`,children:`Bagikan artikel`})]})]}),w.jsx(`div`,{className:`prosa`,ref:r,dangerouslySetInnerHTML:{__html:n.html}}),w.jsx(`p`,{className:`petunjuk`,children:`Sorot satu kalimat untuk membagikannya sebagai gambar.`}),ut.length>1||w.jsxs(nt,{href:`#awal`,children:[`Kembali ke `,e.nama]})]}),w.jsx(mt,{d:e,kecuali:n}),w.jsx(ot,{d:e,judul:e===b?`Bergabung dengan Ekosistem ChefGenie`:e.ajakan[0],teks:e===b?`Mari bersama membangun masa depan pangan Indonesia yang lebih baik.`:e.ajakan[1]})]}),w.jsx(st,{d:e}),i&&!o&&w.jsx(`button`,{type:`button`,className:`tombol utama sorot`,style:{left:i.x,top:i.y},onMouseDown:e=>e.preventDefault(),onClick:()=>s(Ee(e,n,i.teks)),children:`Bagikan kutipan`}),o&&w.jsx(we,{it:o,tutup:()=>{s(null),a(null)}})]})},{d:h[Tt]??b,id:Et}):w.jsx(function({slug:e}){let t=h[e];return w.jsxs(w.Fragment,{children:[w.jsx(at,{d:t,ajakan:[`#ajakan`,`Beri Masukan`],menu:[[`#masalah`,`Masalah`],[`#cara`,`Cara Kerja`],[`#perjalanan`,`Ekosistem`],...pt?[[`#artikel`,`Artikel`]]:[]]}),w.jsxs(`main`,{style:{"--accent":t.aksen},children:[w.jsxs(`section`,{className:`hero hero-divisi`,id:`awal`,children:[w.jsx(`div`,{className:`hero-foto`,children:w.jsx(`img`,{src:wt[`../aset/kartu-${e}.webp`],width:`680`,height:`700`,fetchPriority:`high`,alt:`Ilustrasi ${t.nama}`})}),w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`hero-teks`,children:[w.jsx(rt,{ikon:e,children:t.kategori}),w.jsx(`h1`,{children:t.judul}),w.jsx(`p`,{className:`pembuka-teks`,children:t.ringkas}),w.jsxs(`div`,{className:`deret`,children:[w.jsx(tt,{href:`#cara`,children:t.cta}),w.jsx(tt,{jenis:`kedua`,panah:!1,href:`#masalah`,children:`Masalah yang Diselesaikan`})]})]})})]}),w.jsx(`section`,{className:`masalah`,id:`masalah`,"aria-labelledby":`j-masalah`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-masalah`,label:`Masalah dan Jawaban`,judul:`Masalah yang kami lihat`,children:t.cerita}),w.jsx(`ul`,{children:t.jawaban.map(([e,n])=>w.jsxs(`li`,{children:[w.jsx(`h3`,{children:e}),w.jsxs(`p`,{children:[w.jsxs(`b`,{children:[`Jawaban `,t.nama]}),n]})]},e))})]})}),w.jsx(`section`,{className:`cara`,id:`cara`,"aria-labelledby":`j-cara`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-cara`,judul:`Cara kerjanya`}),w.jsx(`ol`,{children:t.langkah.map(([e,t],n)=>w.jsxs(`li`,{children:[w.jsx(`span`,{className:`nomor`,children:n+1}),w.jsx(`h3`,{children:e}),w.jsx(`p`,{children:t})]},e))})]})}),w.jsx(`section`,{className:`pengguna`,"aria-labelledby":`j-pengguna`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-pengguna`,children:`Untuk siapa`}),w.jsx(`dl`,{children:t.pengguna.map(([e,t])=>w.jsxs(`div`,{children:[w.jsx(`dt`,{children:e}),w.jsx(`dd`,{children:t})]},e))})]}),w.jsxs(`aside`,{children:[w.jsxs(`h2`,{children:[w.jsx(`span`,{className:`bulat`,children:w.jsx(lt,{n:e})}),`Sampai mana sekarang`]}),w.jsxs(`p`,{children:[t.nama,` masih berupa ide yang sedang kami siapkan, dan belum dibuka untuk umum.`]}),w.jsx(`p`,{children:t.mulai}),w.jsxs(nt,{href:_(t),children:[`Baca dokumen `,t.nama]})]})]})}),w.jsx(Ct,{aktif:e,judul:`${t.nama} dalam Ekosistem ChefGenie`}),w.jsx(mt,{d:t}),w.jsx(ot,{d:t,judul:t.ajakan[0],teks:t.ajakan[1]})]}),w.jsx(st,{d:t})]})},{slug:Tt}));
